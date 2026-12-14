@@ -1,0 +1,40 @@
+COMPTE RENDU — [TITRE]
+Généré le : [AAAA-MM-JJ HH:MM]
+Périmètre : [discussion / période / projet]
+Sources examinées : [messages et fichiers effectivement consultés]
+
+1. RÉSUMÉ
+[5 à 10 lignes maximum : objectif, résultat, état actuel]
+
+2. OBJECTIF ET CONTEXTE
+[Pourquoi le travail a été engagé ; uniquement le contexte nécessaire]
+
+3. DÉCISIONS VALIDÉES
+- [Décision] — [contrainte ou raison utile]
+
+4. TRAVAIL ET RÉSULTATS
+- [Terminé] : [résultat vérifiable]
+- [En cours] : [état actuel]
+
+5. DONNÉES IMPORTANTES
+- Versions : [...]
+- Paramètres / chiffres : [...]
+- Commandes : [...]
+- Chemins : [...]
+
+6. FICHIERS CRÉÉS OU MODIFIÉS
+- [Nom] — [chemin] — [rôle / état]
+
+7. BLOCAGES, RISQUES ET POINTS OUVERTS
+- [Problème] — [impact] — [information manquante]
+
+8. PROCHAINES ACTIONS
+P1 — [action prioritaire]
+P2 — [action suivante]
+P3 — [action facultative]
+
+9. REPRISE RAPIDE
+[Bloc autonome à transmettre à la prochaine session : objectif, état, décisions, chemin du projet, prochaine action]
+
+LIMITES DU COMPTE RENDU
+[Préciser les messages, périodes, fichiers ou résultats non accessibles / non vérifiés. Écrire « Aucune limite notable » si applicable.]

@@ -1,0 +1,17 @@
+{
+  "name": "equipe-entreprise",
+  "version": "1.4.0",
+  "description": "Tableau de bord zéro token pour l'équipe « entreprise » : panneau /equipe, commande /dashboard, bande d'activité, limite, requêtes et contexte par discussion.",
+  "author": {
+    "name": "Alexandre Tazerre"
+  },
+  "license": "SEE LICENSE IN ../LICENSE",
+  "keywords": [
+    "dashboard",
+    "tableau-de-bord",
+    "agents",
+    "tokens",
+    "contexte"
+  ],
+  "types": "./types/index.d.ts"
+}

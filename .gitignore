@@ -1,0 +1,11 @@
+# Données personnelles écrites en direct par le hook et le panneau (début de tes messages, tokens, limite) :
+# elles restent sur ta machine et ne partent jamais sur GitHub.
+tableau-de-bord/donnees/*
+!tableau-de-bord/donnees/.gitkeep
+
+# Types générés par Claude Code au chargement du panneau
+panneau-app/.claude-plugin/types/
+panneau-app/tsconfig.json
+
+# Anciennes versions et données personnelles archivées
+archives/

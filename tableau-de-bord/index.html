@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="author" content="Alexandre Tazerre">
+<title>Skillbase — Équipe entreprise</title>
+<style>
+:root{--bg:#0b0b0c;--sidebar:#08080a;--surface:#151618;--surface2:#1c1d20;--surface3:#232528;--line:#2f3237;--text:#eceef1;--muted:#a9adb4;--soft:#80858d;--orange:#c8733a;--orange2:#e3a067;--orange-bg:#3a2416;--green:#92bd9b;--radius:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr)}
+aside{background:var(--sidebar);border-right:1px solid #ffffff0c;padding:22px 14px;display:flex;flex-direction:column;gap:20px;min-height:100vh;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 18px;border-bottom:1px solid #ffffff12}.brand-mark{width:31px;height:31px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:#211b18;font-size:18px;font-weight:800}.brand-name{font-size:15px;font-weight:650;letter-spacing:.1px}.brand-sub{font-size:10px;color:var(--soft);letter-spacing:1.1px;text-transform:uppercase;margin-top:1px}
+.side-label{font-size:10px;color:var(--soft);letter-spacing:1.3px;text-transform:uppercase;padding:0 10px;margin-bottom:-11px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#c9c5bd;text-align:left;padding:10px 11px;border-radius:9px;display:flex;align-items:center;gap:10px}.nav button:hover{background:#ffffff0a;color:white}.nav button.active{background:#3a2416;color:#f2c1ad}.nav-icon{width:17px;text-align:center;font-size:15px}.side-note{margin-top:auto;color:#827d75;font-size:11px;padding:10px;line-height:1.5}
+main{min-width:0;max-width:1240px;width:100%;margin:0 auto;padding:32px 38px 70px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:38px}.crumb{font-size:12px;color:var(--muted)}.top-actions{display:flex;gap:8px}.soft-btn{border:1px solid var(--line);background:transparent;color:#c4c8ce;border-radius:9px;padding:8px 11px}.soft-btn:hover{background:var(--surface2);border-color:#6b625a}.soft-btn.active{background:var(--orange-bg);border-color:#81503e;color:#ffc1a7}
+.intro{max-width:780px;margin:0 auto 28px;text-align:center}.eyebrow{color:var(--orange2);font-weight:650;font-size:11px;letter-spacing:1.4px;text-transform:uppercase}.intro h1{font-size:clamp(29px,4vw,43px);font-weight:570;letter-spacing:-1.35px;line-height:1.14;margin:10px 0 9px}.intro p{color:var(--muted);margin:0 auto 20px;max-width:640px;font-size:14px}.search-wrap{max-width:690px;margin:0 auto;display:flex;align-items:center;gap:10px;background:#1d1e21;border:1px solid #59534c;border-radius:13px;padding:7px 9px 7px 15px;box-shadow:0 7px 22px #0002}.search-wrap:focus-within{border-color:var(--orange);box-shadow:0 0 0 3px #c8733a22}.search-icon{color:#b8b2a8;font-size:19px}.search-wrap input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);padding:7px 0}.search-wrap input::placeholder{color:#8f8980}.search-clear{border:0;background:transparent;color:#c4bdb3;padding:7px;border-radius:7px}.search-clear:hover{background:#ffffff12}
+.info-line{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--soft);font-size:11px;margin-top:12px}.info-line b{color:#c9ccd1;font-weight:600}.section{margin:34px 0 0;scroll-margin-top:20px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}.section-title{display:flex;align-items:center;gap:10px}.section-mark{width:29px;height:29px;border-radius:9px;background:var(--orange-bg);display:grid;place-items:center;color:var(--orange2);font-weight:700}.section h2{font-size:19px;font-weight:620;margin:0}.section-head p{color:var(--soft);font-size:11px;margin:3px 0 0}.count{color:var(--soft);font-size:11px;white-space:nowrap}.command-list{display:grid;gap:7px}.command{border:1px solid #ffffff12;background:#18191b;border-radius:11px;padding:11px 13px;display:grid;grid-template-columns:minmax(155px,220px) minmax(0,1fr) auto;gap:13px;align-items:center;transition:background .14s,border-color .14s}.command:hover{background:#1d1e21;border-color:#66534a}.cmd-name{font:600 13px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;color:#e3a067;overflow-wrap:anywhere}.cmd-who{display:block;color:#d1c4b9;font:11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin-top:4px}.cmd-desc{color:#d1cec7;font-size:12px;min-width:0}.actions{display:flex;gap:4px;align-items:center}.icon-btn{border:0;background:transparent;color:#9ea3aa;width:29px;height:29px;border-radius:7px;font-size:14px}.icon-btn:hover{background:#ffffff12;color:white}.icon-btn.fav{color:#edaa75}.detail{grid-column:1/-1;color:#bcb6ad;font-size:12px;line-height:1.55;padding:10px 2px 2px;border-top:1px solid #ffffff10;margin-top:2px}.detail b{color:#e6ddd2;font-weight:600}.detail[hidden]{display:none}.note{border:1px solid #70503f;background:#332923;border-radius:11px;padding:13px 15px;margin-top:18px;color:#d9c6b9;font-size:12px}.note strong{color:#f2b194}.empty{border:1px dashed #625b53;color:var(--muted);border-radius:12px;text-align:center;padding:25px;margin-top:14px}.footer{margin-top:48px;padding-top:15px;border-top:1px solid #ffffff12;color:#827d75;font-size:11px;text-align:center}
+#toast{position:fixed;right:22px;bottom:22px;padding:10px 14px;border-radius:9px;background:#2a1d14;border:1px solid #8a5530;color:#fff0e8;box-shadow:0 8px 25px #0006;opacity:0;transform:translateY(7px);pointer-events:none;transition:.2s}#toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.app{grid-template-columns:minmax(0,1fr)}aside{min-width:0;width:100%;position:static;height:auto;min-height:0;padding:12px 14px;border-right:0;border-bottom:1px solid #ffffff12;gap:10px}.brand{padding:2px 5px 10px}.side-label,.side-note{display:none}.nav{display:flex;overflow-x:auto;min-width:0;width:100%;max-width:100%}.nav button{flex:none;white-space:nowrap;font-size:12px;padding:8px 10px}main{min-width:0;width:100%;padding:25px 20px 50px}}
+@media(max-width:620px){main{min-width:0;width:100%;padding:22px 14px 42px}.topline{margin-bottom:25px}.intro h1{font-size:31px}.search-wrap{width:100%;max-width:100%}.command{grid-template-columns:1fr auto;gap:5px 10px}.cmd-name{grid-column:1}.cmd-desc{grid-column:1/-1;grid-row:2}.actions{grid-column:2;grid-row:1}.section h2{font-size:17px}.count{font-size:10px}}
+
+/* Dashboard — inspiré du panneau de statistiques fourni, avec des données réelles du catalogue */
+.dashboard{background:#090909;border:1px solid #242424;border-radius:22px;padding:25px 26px 26px;margin:0 0 34px;color:#f1f1f1;box-shadow:0 18px 55px #0004}
+.dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}
+.dash-breadcrumb{font-size:11px;color:#858585;margin-bottom:7px}.dash-breadcrumb span{color:#d8d8d8}
+.dash-title{font-size:29px;line-height:1.15;letter-spacing:-.9px;font-weight:640;margin:0}.dash-subtitle{margin:7px 0 0;color:#9a9a9a;font-size:12px}
+.dash-credit{display:inline-flex;align-items:center;gap:8px;border:1px solid #333;background:#111;border-radius:999px;padding:8px 12px;color:#d8d8d8;font-size:11px;white-space:nowrap}
+.dash-credit i{width:7px;height:7px;background:#d48a4e;border-radius:50%;box-shadow:0 0 12px #d48a4e;display:inline-block}
+.dash-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.dash-kpi{position:relative;overflow:hidden;min-height:128px;background:linear-gradient(145deg,#111,#090909);border:1px solid #242424;border-radius:18px;padding:16px 17px 18px}
+.dash-kpi::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--kpi-color);box-shadow:0 0 15px var(--kpi-color)}
+.dash-kpi-label{display:flex;align-items:center;gap:8px;color:#9b9b9b;font-size:11px}.dash-dot{width:7px;height:7px;border-radius:50%;background:var(--kpi-color);box-shadow:0 0 11px var(--kpi-color)}
+.dash-kpi-value{font-size:31px;line-height:1.15;letter-spacing:-1px;font-weight:570;margin:14px 0 7px;color:#f1f1f1;font-variant-numeric:tabular-nums}
+.dash-kpi-foot{color:#666;font-size:10px}
+.dash-panel{background:linear-gradient(145deg,#101010,#090909);border:1px solid #242424;border-radius:19px;padding:20px 21px 22px}
+.dash-panel-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
+.dash-panel-kicker{font-size:10px;color:#888;letter-spacing:.8px;text-transform:uppercase}
+.dash-panel-title{font-size:19px;font-weight:580;margin:4px 0 0;letter-spacing:-.3px}
+.dash-tabs{display:flex;gap:3px;padding:4px;background:#151515;border:1px solid #292929;border-radius:11px}
+.dash-tabs button{border:0;border-radius:8px;background:transparent;color:#8f8f8f;padding:7px 11px;font-size:11px}
+.dash-tabs button.active{background:#292929;color:#f1f1f1;box-shadow:inset 0 0 0 1px #3a3a3a}
+.dash-chart{min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:5px 3px 10px}
+.dash-bar-row{display:grid;grid-template-columns:190px minmax(0,1fr) 54px;align-items:center;gap:15px}
+.dash-bar-label{font-size:12px;color:#c4c4c4}.dash-bar-track{height:13px;border-radius:99px;background:#202020;overflow:hidden;position:relative}
+.dash-bar-fill{height:100%;width:0;border-radius:99px;box-shadow:0 0 16px color-mix(in srgb,var(--bar-color) 50%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--bar-color) 70%,#111),var(--bar-color));transition:width .45s ease}
+.dash-bar-value{text-align:right;color:#f0f0f0;font-size:13px;font-variant-numeric:tabular-nums}
+.dash-chart-note{border-top:1px solid #242424;padding-top:13px;color:#777;font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dash-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.dash-team-item{display:flex;align-items:center;gap:11px;background:#151515;border:1px solid #292929;border-radius:12px;padding:12px;min-width:0}
+.dash-team-avatar{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:#29221e;color:#e8a17f;font-size:13px;font-weight:700}
+.dash-team-text{min-width:0;flex:1}.dash-team-command{font:600 12px ui-monospace,SFMono-Regular,Consolas,monospace;color:#e3a067}.dash-team-name{font-size:10px;color:#858585;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash-team-copy{border:1px solid #333;background:#1b1b1b;color:#bbb;border-radius:7px;padding:6px 8px;font-size:10px}.dash-team-copy:hover{background:#303030;color:white}
+.dash-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px;color:#777;font-size:10px}.dash-cta{border:1px solid #363636;border-radius:9px;background:#171717;color:#dedede;padding:8px 11px;font-size:11px}.dash-cta:hover{background:#292929;border-color:#565656}
+.act-panel{margin-top:14px}
+.act-live{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 16px}
+.act-chip{display:inline-flex;align-items:center;gap:8px;background:#151515;border:1px solid #292929;border-radius:999px;padding:7px 12px;font-size:11px;color:#d8d8d8}
+.act-chip i{width:7px;height:7px;border-radius:50%;background:#55d99a;box-shadow:0 0 10px #55d99a;animation:actPulse 1.4s ease-in-out infinite}
+.act-chip.idle{color:#777}.act-chip.idle i{background:#555;box-shadow:none;animation:none}
+@keyframes actPulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.act-chip i{animation:none}}
+.act-list{display:grid;gap:7px}.dash-chart:has(>.act-list){justify-content:flex-start;min-height:0} /* une liste courte reste en haut, pas centrée */
+.act-row{display:grid;grid-template-columns:118px 150px minmax(0,1fr) auto;gap:12px;align-items:center;background:#151515;border:1px solid #292929;border-radius:12px;padding:10px 12px;font-size:11px}
+.act-when{color:#858585;font-variant-numeric:tabular-nums}.act-who{color:#e3a067;font-weight:600}.act-msg{color:#b5b5b5;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.act-meta{color:#888;white-space:nowrap;font-variant-numeric:tabular-nums}.act-state{color:#55d99a}.act-state.off{color:#c98a5a}
+@media(max-width:620px){.act-row{grid-template-columns:1fr auto}.act-msg{grid-column:1/-1}}
+@media(max-width:900px){.dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.dashboard{padding:17px 14px;border-radius:16px}.dash-head{align-items:flex-start;flex-direction:column}.dash-title{font-size:25px}.dash-kpis{gap:8px}.dash-kpi{min-height:112px;padding:12px}.dash-kpi-value{font-size:26px}.dash-panel{padding:15px 12px}.dash-panel-head{align-items:flex-start;flex-direction:column}.dash-bar-row{grid-template-columns:105px minmax(0,1fr) 34px;gap:8px}.dash-bar-label{font-size:10px}.dash-team-grid{grid-template-columns:1fr}.dash-footer{align-items:flex-start;flex-direction:column}}
+
+
+.page[hidden]{display:none}
+.topline .search-wrap{margin:0;max-width:420px;flex:1;padding:4px 7px 4px 12px}
+.page-head{margin:0 0 18px}.page-head h1{font-size:27px;font-weight:600;letter-spacing:-.8px;margin:4px 0 4px}.page-head p{color:var(--muted);margin:0;font-size:13px}
+.lim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lim-card{background:#151515;border:1px solid #292929;border-radius:14px;padding:15px 16px}
+.lim-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.lim-name{font-size:12px;color:#c4c4c4}.lim-pct{font-size:26px;font-weight:570;font-variant-numeric:tabular-nums}
+.lim-reset{color:#858585;font-size:11px;margin-top:3px}.lim-track{height:9px;border-radius:99px;background:#202020;overflow:hidden;margin-top:12px}.lim-fill{height:100%;border-radius:99px;background:var(--lim-color);box-shadow:0 0 12px var(--lim-color);transition:width .45s ease}
+.side-limits{margin-top:auto;display:grid;gap:10px;padding:10px}.side-lim{font-size:11px;color:#9ea3aa}.side-lim b{color:#eceef1;font-weight:600;float:right}.side-lim .lim-track{height:5px;margin-top:5px}
+.act-eta{display:inline-block;width:54px;height:4px;border-radius:9px;background:#2a2a2a;overflow:hidden;vertical-align:middle}.act-eta b{display:block;height:100%;background:#55d99a}.act-eta.over b{background:#e0884f}
+@media(max-width:850px){.side-limits{display:none}.topline{flex-wrap:wrap}}
+@media(max-width:620px){.lim-grid{grid-template-columns:1fr}}
+.req-row{display:grid;grid-template-columns:92px minmax(0,1fr) 110px auto;gap:12px;align-items:center;background:#151515;border:1px solid #292929;border-radius:12px;padding:9px 12px;font-size:11px}
+.req-ask{color:#e2e2e2;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.req-proj{color:#858585;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mem-big{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.mem-big b{font-size:30px;font-weight:570;font-variant-numeric:tabular-nums}.mem-big span{color:#858585;font-size:12px}
+.mem-cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;margin-top:18px}.mem-cols h3{font-size:11px;color:#888;letter-spacing:.8px;text-transform:uppercase;font-weight:500;margin:0 0 10px}
+.mem-cols .dash-bar-row{grid-template-columns:150px minmax(0,1fr) 60px;margin-bottom:10px}
+.mem-file{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#b5b5b5;padding:6px 0;border-bottom:1px solid #222}.mem-file span:last-child{color:#888;font-variant-numeric:tabular-nums}
+.clickable{cursor:pointer;transition:border-color .14s,background .14s}.clickable:hover,.clickable:focus-visible{border-color:#35507a;background:#171a20;outline:none}.clickable[aria-expanded="true"]{border-color:#c8733a}
+.dash-bar-row.clickable,.lim-card.clickable{border-radius:10px;padding:4px 6px;margin:-4px -6px;border:1px solid transparent}.lim-card.clickable{padding:15px 16px;margin:0;border-color:#292929}
+.row-chart{grid-column:1/-1;background:#0d0d0d;border:1px solid #292929;border-radius:14px;padding:14px 16px;margin:2px 0 6px}
+.chart-loading{display:flex;align-items:center;justify-content:center;gap:10px;color:#888;font-size:12px;height:120px}.chart-loading span{width:16px;height:16px;border:2px solid #333;border-top-color:#c8733a;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.lc-grid.one{grid-template-columns:1fr}
+.lc{position:relative;margin:0;min-width:0}.lc figcaption{font-size:11px;color:#d5d5d5;margin-bottom:6px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.lc-key{display:inline-flex;align-items:center;gap:5px;color:#9a9a9a}.lc-key i{width:12px;height:2px;border-radius:2px;background:var(--c)}.lc-key i.dash{background:repeating-linear-gradient(90deg,var(--c) 0 4px,transparent 4px 7px)}
+.lc svg{width:100%;height:auto;display:block;overflow:visible;touch-action:none}.lc-ax{font-size:10px;fill:#7a7a7a;font-variant-numeric:tabular-nums}
+.lc .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.lc-tip{position:absolute;top:24px;transform:translateX(-50%);background:#1d1d1d;border:1px solid #3a3a3a;border-radius:8px;padding:6px 9px;font-size:11px;color:#eee;pointer-events:none;white-space:nowrap;box-shadow:0 6px 18px #0008;z-index:2}.lc-tip b{display:block;color:#aaa;font-weight:500;margin-bottom:2px}.lc-tip i{display:inline-block;width:10px;height:2px;background:var(--c);margin-right:6px;vertical-align:middle}
+.row-chart-head{font-size:12px;color:#e2e2e2;margin-bottom:12px;overflow-wrap:anywhere}.row-chart-head span{color:#888}
+.lc details{margin-top:4px;font-size:10px;color:#888}.lc summary{cursor:pointer}.lc table{border-collapse:collapse;margin-top:4px}.lc td,.lc th{padding:2px 10px 2px 0;text-align:left;font-weight:400;font-variant-numeric:tabular-nums}
+#exportDlg{background:#121315;color:var(--text);border:1px solid #34373c;border-radius:14px;padding:18px 20px;width:min(460px,92vw);box-shadow:0 18px 50px #000b}
+#exportDlg::backdrop{background:#0009}#exportDlg h2{font-size:17px;margin:0 0 4px}.exp-sub{color:var(--muted);font-size:12px;margin:0 0 12px}
+#exportDlg label{display:flex;gap:9px;align-items:center;padding:6px 2px;font-size:13px;cursor:pointer}#exportDlg input{accent-color:#c8733a;width:15px;height:15px}
+.exp-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.sync-alert{margin:0 0 18px;border-color:#8a4a3a;background:#3a2420}
+.last-load{color:#6f747b;font-size:11px;align-self:center;white-space:nowrap}
+.refresh-ico{display:inline-block}.spinning .refresh-ico{animation:spin .6s linear}
+.ctx-list{display:grid;gap:7px}
+.ctx-row{display:grid;grid-template-columns:minmax(0,1fr) 220px 52px;gap:14px;align-items:center;background:#151515;border:1px solid #292929;border-radius:12px;padding:10px 12px;font-size:11px}
+.ctx-title{color:#e2e2e2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ctx-title small{display:block;color:#808080;font-size:10px;margin-top:2px}
+.ctx-bar{height:10px;border-radius:99px;background:#202020;overflow:hidden}.ctx-fill{height:100%;width:var(--p);border-radius:99px;background:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 45%,transparent)}
+.ctx-fill.load{animation:ctxLoad 1s cubic-bezier(.2,.8,.2,1)}@keyframes ctxLoad{from{width:0}}
+.disc-picker{position:relative}.disc-picker summary{list-style:none;white-space:nowrap}.disc-picker summary::-webkit-details-marker{display:none}.disc-picker summary.filtered{background:var(--orange-bg);border-color:#81503e;color:#ffc1a7}
+.disc-menu{position:absolute;right:0;top:calc(100% + 6px);width:min(420px,90vw);max-height:60vh;overflow:auto;background:#121315;border:1px solid #34373c;border-radius:12px;padding:10px;box-shadow:0 14px 40px #000a;z-index:20}
+.disc-menu-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#a9adb4;margin-bottom:6px}
+.disc-act{border:1px solid #34373c;background:transparent;color:#c4c8ce;border-radius:7px;padding:3px 8px;font-size:11px;margin-left:4px}.disc-act:hover{background:#151618}
+.disc-item{display:flex;align-items:center;gap:9px;padding:7px 6px;border-radius:8px;font-size:12px;color:#e2e2e2;cursor:pointer}.disc-item:hover{background:#26251f}
+.disc-item input{accent-color:#c8733a;width:15px;height:15px;flex:none}.disc-item span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.disc-item small{display:block;color:#808080;font-size:10px}
+.disc-note{color:#6f747b;font-size:10px;margin:8px 4px 2px}
+.ctx-row .disc-check{accent-color:#c8733a;width:15px;height:15px;margin:0 10px 0 0;vertical-align:middle;cursor:pointer}
+.ctx-row.off{opacity:.45}.ctx-row.off .ctx-title::after{content:" · non prise en compte";color:#c98a5a;font-size:10px}
+.ctx-pct{text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+.ag-tag{display:inline-block;border:1px solid #3a3a3a;border-radius:6px;padding:0 5px;margin-right:6px;color:#9fb6e8;font-size:10px}
+@media(max-width:850px){.ctx-row{grid-template-columns:1fr 52px}.ctx-bar{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){.ctx-fill.load,.spinning .refresh-ico{animation:none}.lc .draw{animation:none;stroke-dashoffset:0}.chart-loading span{animation:none}}
+@media(max-width:850px){.mem-cols{grid-template-columns:1fr}.req-row{grid-template-columns:1fr auto}.req-ask{grid-column:1/-1}}
+</style>
+<link rel="stylesheet" href="modules/extensions.css">
+</head>
+<body>
+<script src="modules/icones.js"></script>
+<div class="app">
+<aside>
+  <div class="brand"><img class="brand-logo" src="catalogue/logo.png" alt="Logo de l’entreprise, par Alexandre Tazerre"><div><div class="brand-name">Claude</div><div class="brand-sub">Équipe entreprise</div></div></div>
+  <div class="side-label">Pages</div>
+  <nav class="nav" aria-label="Pages">
+    <button data-page="dashboard"><span class="nav-icon"><i data-ic="grid"></i></span>Tableau de bord</button>
+    <button data-page="activite"><span class="nav-icon"><i data-ic="pulse"></i></span>Activité en direct</button>
+    <button data-page="discussions"><span class="nav-icon"><i data-ic="chat"></i></span>Tokens par discussion</button>
+    <button data-page="equipe"><span class="nav-icon"><i data-ic="users"></i></span>Équipe entreprise</button>
+    <button data-page="campus"><span class="nav-icon"><i data-ic="building"></i></span>Campus</button>
+    <button data-page="systeme"><span class="nav-icon"><i data-ic="network"></i></span>Système de fonctionnement</button>
+    <button data-page="generateur"><span class="nav-icon"><i data-ic="pen"></i></span>Générateur de missions</button>
+    <button data-page="guide"><span class="nav-icon"><i data-ic="download"></i></span>Guide</button>
+    <button data-page="anthropic"><span class="nav-icon"><i data-ic="spark"></i></span>Anthropic</button>
+    <button data-page="favoris"><span class="nav-icon"><i data-ic="star"></i></span>Favoris</button>
+  </nav>
+  <div class="profile-chip" id="profileChip" hidden></div>
+  <div id="martinniDock" style="margin-top:auto"></div>
+  <div class="side-limits" id="sideLimits" aria-live="polite" style="margin-top:0"></div>
+</aside>
+<main>
+  <div class="note sync-alert" id="syncAlert" role="alert" hidden></div>
+  <div class="topline"><div class="crumb" id="crumb">Bibliothèque</div><div class="search-wrap"><span class="search-icon"><i data-ic="search"></i></span><input id="search" type="search" placeholder="Rechercher une commande…" autocomplete="off"><button class="search-clear" id="clearSearch" title="Effacer la recherche">Effacer</button></div><div class="top-actions"><details class="disc-picker" id="discPicker"><summary class="soft-btn" id="discSummary">Discussions : toutes</summary><div class="disc-menu"><div class="disc-menu-head"><span>Discussions prises en compte</span><span><button type="button" class="disc-act" data-disc-all>Toutes</button><button type="button" class="disc-act" data-disc-none>Aucune</button></span></div><div id="discList"></div><p class="disc-note">Le choix s’applique aux requêtes, aux missions, aux tokens et aux courbes. Ta limite reste globale. Pour ne voir qu’une discussion dans tous les onglets : menu « Vue ».</p></div></details><label class="disc-focus" title="Ensemble : toutes les discussions cochées, cumulées. Une discussion : tous les onglets ne montrent qu’elle."><span>Vue</span><select id="discFocus" aria-label="Vue : ensemble des discussions ou une seule"><option value="">Ensemble</option></select></label><span class="last-load" id="lastLoad" aria-live="polite"></span><button class="soft-btn" id="exportBtn" title="Exporter les données en fichier texte"><i data-ic="download"></i> Exporter</button><button class="soft-btn" id="refreshBtn" title="Recharger toutes les données maintenant (sinon : toutes les 5 s)"><span class="refresh-ico"><i data-ic="refresh"></i></span> Actualiser</button><button class="soft-btn" id="persoBtn" title="Personnaliser : sons, fond, profil, pages, Martinni" aria-label="Personnaliser"><i data-ic="gear"></i></button></div></div>
+
+  <section class="page dashboard" data-page="dashboard" data-title="Tableau de bord" hidden>
+    <div class="dash-head">
+      <div>
+        <div class="dash-breadcrumb">Tableau <span>/ Vue d'ensemble</span></div>
+        <h1 class="dash-title">Espace de travail</h1>
+        <p class="dash-subtitle">Ton équipe, tes commandes et ta limite d'utilisation, en direct</p>
+      </div>
+      <div class="dash-credit"><i></i> Par Alexandre Tazerre</div>
+    </div>
+    <div class="dash-kpis" id="dashKpis" aria-live="polite"></div>
+    <div class="dash-panel" style="margin-bottom:14px">
+      <div class="dash-panel-head"><div><div class="dash-panel-kicker">Calculé sur ta machine · zéro token</div><h2 class="dash-panel-title">Repères</h2></div></div>
+      <div class="ext-kpi-row" id="dashFacts" aria-live="polite"></div>
+    </div>
+    <div class="dash-panel" style="margin-bottom:14px">
+      <div class="dash-panel-head">
+        <div><div class="dash-panel-kicker">Leçons du terrain appliquées à tes requêtes · zéro token</div><h2 class="dash-panel-title">Conseils</h2></div>
+        <div class="dash-tabs" role="tablist" aria-label="Période des conseils">
+          <button type="button" data-cs-j="1" role="tab" aria-controls="dashConseils">24 h</button>
+          <button type="button" data-cs-j="7" role="tab" aria-controls="dashConseils">7 jours</button>
+          <button type="button" data-cs-j="30" role="tab" aria-controls="dashConseils">30 jours</button>
+          <button type="button" data-cs-j="0" role="tab" aria-controls="dashConseils">Tout</button>
+        </div>
+      </div>
+      <div class="cs-trend" id="dashTendance" aria-live="polite"></div>
+      <div class="cs-list" id="dashConseils" aria-live="polite"></div>
+      <div class="cs-actions"><button type="button" class="soft-btn cs-export" id="csExport" title="Télécharge le bilan de la période en Markdown (même contenu que node outils/bilan.js)"><i data-ic="download"></i> Exporter le bilan (.md)</button></div>
+    </div>
+    <div class="dash-panel">
+      <div class="dash-panel-head"><div><div class="dash-panel-kicker">Limites d'utilisation du forfait · en direct</div><h2 class="dash-panel-title">Ta limite</h2></div></div>
+      <div class="lim-grid" id="limits" aria-live="polite"></div>
+      <div class="dash-footer"><span id="limFoot"></span></div>
+    </div>
+    <div class="dash-panel act-panel">
+      <div class="dash-panel-head">
+        <div><div class="dash-panel-kicker">Vue du catalogue</div><h2 class="dash-panel-title" id="dashPanelTitle">Répartition des commandes</h2></div>
+        <div class="dash-tabs" role="tablist" aria-label="Vue du tableau de bord">
+          <button type="button" class="active" data-dash-tab="distribution" role="tab" aria-selected="true">Répartition</button>
+          <button type="button" data-dash-tab="team" role="tab" aria-selected="false">Équipe</button>
+        </div>
+      </div>
+      <div class="dash-chart" id="dashChart"></div>
+    </div>
+  </section>
+
+  <section class="page dashboard" data-page="activite" data-title="Activité en direct" hidden>
+    <div class="dash-panel" id="activity">
+      <div class="dash-panel-head">
+        <div><div class="dash-panel-kicker">Activité de l'équipe · en direct</div><h2 class="dash-panel-title" id="actTitle">Historique des missions</h2></div>
+        <div class="dash-tabs" role="tablist" aria-label="Vue de l'activité">
+          <button type="button" class="active" data-act-tab="history" role="tab" aria-selected="true">Historique</button>
+          <button type="button" data-act-tab="tokens" role="tab" aria-selected="false">Tokens</button>
+        </div>
+      </div>
+      <div class="act-live" id="actLive" aria-live="polite"></div>
+      <div class="dash-chart" id="actChart"></div>
+      <div class="dash-footer"><span id="actFoot"></span></div>
+    </div>
+  </section>
+
+  <section class="page dashboard" data-page="discussions" data-title="Tokens par discussion" hidden>
+    <div class="dash-head"><div><div class="dash-breadcrumb">Activité <span>/ Par discussion</span></div><h1 class="dash-title">Tokens par discussion</h1><p class="dash-subtitle">Toutes tes discussions ensemble, agent par agent (tokens, requêtes ou temps), puis le détail de chaque mission. Menu « Vue » ou clic sur une discussion : tous les onglets ne montrent plus qu’elle.</p></div><div class="dash-credit"><i></i> Par Alexandre Tazerre</div></div>
+    <div id="discBody" aria-live="polite"></div>
+    <div class="dash-footer"><span id="discFoot"></span></div>
+  </section>
+
+  <section class="page" data-page="campus" data-title="Campus" hidden>
+    <div class="page-head"><div class="eyebrow">Bureau d’entreprise · en direct · zéro token</div><h1>Campus</h1><p>Chaque membre rejoint son secteur pendant une vraie mission et repart quand elle se termine. Personne en mission = bureaux vides.</p></div>
+    <div class="cps"><div class="cps-map" id="cpsMap"></div><div class="cps-side" id="cpsSide"><div class="cps-sectors"></div><div class="cps-detail-wrap"></div></div></div>
+    <section class="cps-skills"><div class="page-head" style="margin-bottom:10px"><div class="eyebrow">Mes Skills</div><h1 style="font-size:20px">Sélectionne, puis copie les commandes</h1><p>Le secteur choisi ici est un réglage local : il déplace le membre sur le Campus et dans l’Équipe, sans toucher aux fichiers.</p></div>
+      <div class="cps-tools"><input type="search" id="cpsSearch" placeholder="Rechercher un skill…" aria-label="Rechercher un skill"><select id="cpsFilter" aria-label="Filtrer par secteur"></select><button type="button" class="soft-btn" data-cps-act="tout">Tout sélectionner</button><button type="button" class="soft-btn" data-cps-act="aucun">Tout désélectionner</button><span class="count" id="cpsCount"></span><button type="button" class="cps-copy" data-cps-act="copier"><i data-ic="copy"></i> COPIER LA SÉLECTION POUR CLAUDE</button></div>
+      <div class="cps-list" id="cpsList"></div></section>
+  </section>
+
+  <section class="page" data-page="systeme" data-title="Système de fonctionnement" hidden>
+    <div class="page-head"><div class="eyebrow">Comment le travail circule · en direct · zéro token</div><h1>Système de fonctionnement</h1><p>Deux façons d’organiser une mission. Manager Martinni choisit la bonne à chaque mission (Claude le fait s’il est absent). Les lumières vives suivent les vraies missions du journal ; les autres montrent le chemin prévu.</p></div>
+    <div class="sys-tools">
+      <div class="sys-modes" role="group" aria-label="Mode affiché sur le schéma">
+        <button type="button" class="sys-mode hierarchique" data-sys-view="hierarchique"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="3" width="8" height="6" rx="1.6"/><rect x="3" y="23" width="8" height="6" rx="1.6"/><rect x="21" y="23" width="8" height="6" rx="1.6"/><path d="M16 9v6M7 23v-4h18v4"/></svg><span><b>Hiérarchique</b><small>Les décisions descendent</small></span><em>Mode 1</em></button>
+        <button type="button" class="sys-mode centralise" data-sys-view="centralise"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4.5"/><circle cx="5" cy="6" r="2.6"/><circle cx="27" cy="6" r="2.6"/><circle cx="5" cy="26" r="2.6"/><circle cx="27" cy="26" r="2.6"/><path d="M7 8l5.6 5M25 8l-5.6 5M7 24l5.6-5M25 24l-5.6-5"/></svg><span><b>Centralisé</b><small>Tout passe par le centre</small></span><em>Mode 2</em></button>
+      </div>
+      <span class="sys-legend" aria-label="Légende des lumières"><span><i class="sys-dot on"></i>actif (en mission)</span><span><i class="sys-dot"></i>inactif</span><span><i class="sys-dot off"></i>indisponible (Bêta)</span><span><i class="sys-line real"></i>mission réelle</span><span><i class="sys-line plan"></i>chemin prévu</span></span></div>
+    <div class="sys"><div class="sys-map-wrap"><div class="sys-map" id="sysMap"></div><div class="sys-zoom" role="group" aria-label="Zoom du schéma"><button type="button" data-sys-zoom="in" aria-label="Zoomer" title="Zoomer (+ ou molette)">+</button><span id="sysZoomPct">100 %</span><button type="button" data-sys-zoom="out" aria-label="Dézoomer" title="Dézoomer (− ou molette)">−</button><button type="button" data-sys-zoom="reset" aria-label="Vue entière" title="Vue entière (0)"><i data-ic="expand"></i></button></div><small class="sys-zoom-help">Molette pour zoomer · glisser pour se déplacer</small></div>
+      <aside class="sys-side"><section><h3>Mode actuel</h3><div id="sysModeNow"></div></section><section><h3>Pourquoi ce mode ?</h3><div id="sysWhy"></div></section><section><h3>Missions en cours</h3><ul id="sysRun" class="sys-list"></ul></section><section><h3>Ce que tu vois</h3><ul id="sysHow" class="sys-list how"></ul></section><section><h3>Détail</h3><div id="sysDetail"></div></section></aside></div>
+  </section>
+  <section class="page" data-page="generateur" data-title="Générateur de missions" hidden>
+    <div class="page-head"><div class="eyebrow">Un seul bloc à copier</div><h1>Générateur de missions</h1><p>Coche ce dont ton projet a besoin : l’aperçu se met à jour, puis un seul bouton copie tout. Rien n’est envoyé à Claude.</p></div>
+    <div id="genBody"></div>
+  </section>
+
+  <section class="page" data-page="guide" data-title="Guide" hidden>
+    <div class="page-head"><div class="eyebrow">Un seul Markdown</div><h1>Guide des skills et du tableau de bord</h1><p>À télécharger et à donner à une IA comme ChatGPT : elle saura écrire de bons prompts Claude Code pour tes jeux. Toujours à jour : il est généré depuis ton catalogue.</p></div>
+    <div class="guide-actions"><button type="button" class="soft-btn active" id="guideDl"><i data-ic="download"></i> Télécharger GUIDE-SKILLS.md</button><button type="button" class="soft-btn" id="guideCopy"><i data-ic="copy"></i> Copier le guide</button></div>
+    <pre class="guide-pre" id="guideText"></pre>
+  </section>
+
+  <section class="page" data-page="equipe" data-title="Équipe entreprise" hidden>
+    <div class="page-head"><div class="eyebrow">Tes rôles, par secteur</div><h1>Équipe « entreprise »</h1><p>Chaque secteur a son responsable, qui rend compte au patron. Le secteur Bêta est isolé : activation manuelle uniquement.</p></div>
+    <div class="command-list" id="companyList"></div>
+  </section>
+
+  <section class="page" data-page="anthropic" data-title="Anthropic" hidden>
+    <div class="dashboard req-dash">
+      <div class="dash-head">
+        <div>
+          <div class="dash-breadcrumb">Anthropic <span>/ Tes requêtes</span></div>
+          <h1 class="dash-title">Tes requêtes Claude</h1>
+          <p class="dash-subtitle">Chaque message envoyé à Claude, avec ou sans skill, et chaque agent : temps, tokens, coût, contexte. Mesuré par l'app, zéro token.</p>
+        </div>
+        <div class="dash-credit"><i></i> Par Alexandre Tazerre</div>
+      </div>
+      <div class="dash-kpis" id="reqKpis" aria-live="polite"></div>
+      <div class="dash-panel">
+        <div class="dash-panel-head"><div><div class="dash-panel-kicker">Contexte par discussion · en direct</div><h2 class="dash-panel-title">Mémoire de conversation</h2></div></div>
+        <div id="memChart"></div>
+        <div class="dash-footer"><span id="memFoot"></span></div>
+      </div>
+      <div class="dash-panel act-panel">
+        <div class="dash-panel-head">
+          <div><div class="dash-panel-kicker">Requêtes · en direct</div><h2 class="dash-panel-title" id="reqTitle">Dernières requêtes</h2></div>
+          <div class="dash-tabs" role="tablist" aria-label="Vue des requêtes">
+            <button type="button" class="active" data-req-tab="list" role="tab" aria-selected="true">Requêtes</button>
+            <button type="button" data-req-tab="days" role="tab" aria-selected="false">7 derniers jours</button>
+          </div>
+        </div>
+        <div class="dash-chart" id="reqChart"></div>
+        <div class="dash-footer"><span id="reqFoot"></span></div>
+      </div>
+    </div>
+    <div class="page-head" style="margin-top:30px"><div class="eyebrow">Raccourcis</div><h1>Les plus utiles d'Anthropic</h1><p>Commandes intégrées à Claude Code.</p></div>
+    <div class="command-list" id="anthropicList"></div>
+    <section class="note"><strong>À propos de /advisor :</strong> ta configuration contient un réglage <code>advisorModel</code>, qui choisit un modèle de conseiller côté serveur, mais aucune commande <code>/advisor</code> n'a été vue. Tape <code>/adv</code> dans la zone de message de Claude : si la commande apparaît, elle est disponible.</section>
+  </section>
+
+  <section class="page" data-page="favoris" data-title="Favoris" hidden>
+    <div class="page-head"><div class="eyebrow">Tes raccourcis</div><h1>Favoris</h1><p>Clique sur l'étoile à côté d'une commande pour l'ajouter ici.</p></div>
+    <div class="command-list" id="favList"></div>
+    <div class="empty" id="favEmpty" hidden>Aucun favori pour l'instant.</div>
+  </section>
+
+  <section class="page" data-page="recherche" data-title="Recherche" hidden>
+    <div class="page-head"><div class="eyebrow">Recherche</div><h1 id="searchTitle">Résultats</h1></div>
+    <div class="command-list" id="searchList"></div>
+    <div class="empty" id="searchEmpty" hidden>Aucun résultat. Essaie un autre mot ou efface la recherche.</div>
+  </section>
+
+  <div class="footer">Skillbase · par Alexandre Tazerre · licence PUNDL 2.0 · Les commandes sont copiées, jamais exécutées par cette page · Données notées par un hook et le panneau de l'app : zéro token.</div>
+</main>
+</div>
+<dialog id="exportDlg" aria-labelledby="exportTitle">
+  <form method="dialog" id="exportForm">
+    <h2 id="exportTitle">Exporter les données</h2>
+    <p class="exp-sub">Fichier texte signé « Par Alexandre Tazerre ». Seules les discussions cochées dans le menu « Discussions » sont exportées.</p>
+    <label><input type="checkbox" name="part" value="resume" checked> Résumé du jour (requêtes, tokens, temps, coût)</label>
+    <label><input type="checkbox" name="part" value="limite" checked> Ta limite (5 h, hebdomadaire, remise à zéro)</label>
+    <label><input type="checkbox" name="part" value="contexte" checked> Contexte par discussion</label>
+    <label><input type="checkbox" name="part" value="requetes" checked> Requêtes (date, message, durée, tokens, contexte, coût)</label>
+    <label><input type="checkbox" name="part" value="missions" checked> Missions de l’équipe (membre, durée, estimé, tokens, contexte)</label>
+    <label><input type="checkbox" name="part" value="membres" checked> Tokens par membre</label>
+    <div class="exp-actions"><button type="button" class="soft-btn" value="cancel" id="exportCancel">Annuler</button><button type="submit" class="soft-btn active" value="ok" id="exportGo">Télécharger le .txt</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>function BIBLIOTHEQUE(c){window.CATALOGUE=c}</script>
+<script src="catalogue/bibliotheque.js"></script>
+<script>
+const commands = [{"id":"team-1","type":"company","command":"/patron","who":"Manager Martinni","description":"Confie une tâche à toute l'équipe. Il organise, coordonne, arbitre, et finit par un compte rendu terminé par FINI.","detail":"Le patron répartit le travail entre les membres de l'équipe, coordonne leurs réponses, tranche les désaccords et termine le compte rendu par le mot FINI."},{"id":"team-2","type":"company","command":"/comptable","who":"Illir-RMMMG","description":"Estime le coût d'une tâche et te fait choisir le budget de tokens.","detail":"Pour passer par le comptable, écris « avec le comptable » dans ta phrase. Ne tape pas un second / pour le solliciter."},{"id":"team-3","type":"company","command":"/codeur","who":"ParlonsCyber","description":"Écrit ou corrige du code propre, rapide et sûr.","detail":"Confie à ce rôle les demandes d'écriture, de correction et d'amélioration du code."},{"id":"team-4","type":"company","command":"/designeur","who":"PablooPicassoo","description":"Crée des interfaces et des visuels impressionnants.","detail":"Confie à ce rôle la création d'interfaces et de visuels."},{"id":"team-5","type":"company","command":"/coop-codeur","who":"SMIC-boy","description":"Chasse les bugs et vérifie que l'interface fonctionne.","detail":"Rôle de coopération centré sur la recherche de bugs et la vérification du fonctionnement."},{"id":"team-6","type":"company","command":"/coop-designeur","who":"Sous-fifre","description":"Repère les défauts visuels : couleurs, placement, lisibilité.","detail":"Rôle de coopération centré sur le contrôle visuel : couleurs, alignement, placement et lisibilité."},{"id":"team-7","type":"company","command":"/technicien","who":"Lucie DELESCAILLE","description":"Rédige lettres, e-mails et règlements, met en forme, numérise et copie fidèlement Word, Excel, PDF, TXT, Markdown, Access.","detail":"Confie à ce rôle les documents administratifs ou pratiques : rédaction, mise en forme et numérisation."},{"id":"team-10","type":"company","command":"/secucyber","who":"Batman","description":"Audite et sécurise ton application : failles, tests contrôlés, corrections prouvées.","detail":"Ingénieur cybersécurité senior, soumis au patron. Tests offensifs seulement dans un périmètre à toi ou autorisé."},{"id":"team-11","type":"company","command":"/oldguard","who":"VeilleGarde","description":"Met tes consignes au clair et les range dans une bibliothèque Markdown réutilisable.","detail":"Bibliothécaire des consignes, soumis au patron. Garde ta parole d'origine à côté de la version claire."},{"id":"team-12","type":"company","command":"/chercheurweb","who":"Web smicard","description":"Cherche sur le web en tous genres, recoupe les sources et cite ses liens.","detail":"Chercheuse web, soumise au patron. Elle peut contredire tout le monde, preuves à l'appui."},{"id":"team-13","type":"company","command":"/stagiaire","who":"slave","description":"Le stagiaire : petites tâches simples, toujours sur le modèle le plus léger.","detail":"Soumis au patron, qui peut en confier 1 à 3 à un membre pour l'aider. Il ne contredit jamais."},{"id":"team-8","type":"company","command":"/dashboard","who":"Tableau de bord","description":"Ouvre ce tableau de bord dans ton navigateur, en temps réel. Zéro token.","detail":"Commande du panneau de l'app : elle n'appelle jamais Claude, donc ne consomme aucun token."},{"id":"team-9","type":"company","command":"/equipe","who":"Panneau de l'app","description":"Ouvre le panneau de l'équipe à côté de la conversation (missions, tokens, limites). Zéro token.","detail":"Une bande verte apparaît aussi au-dessus de la zone de message quand un membre travaille."},{"id":"anthropic-1","type":"anthropic","command":"/loop","description":"Relance une consigne à intervalle régulier, par exemple `/loop 10m vérifie le build`. Sans durée, Claude choisit lui-même le rythme.","detail":"Relance une consigne à intervalle régulier, par exemple `/loop 10m vérifie le build`. Sans durée, Claude choisit lui-même le rythme."},{"id":"anthropic-2","type":"anthropic","command":"/schedule","description":"Programme une tâche dans le cloud, à heure fixe ou une seule fois.","detail":"Programme une tâche dans le cloud, à heure fixe ou une seule fois."},{"id":"anthropic-3","type":"anthropic","command":"/code-review","description":"Relit ton code ou une pull request pour trouver des bugs.","detail":"Relit ton code ou une pull request pour trouver des bugs."},{"id":"anthropic-4","type":"anthropic","command":"/security-review","description":"Revue de sécurité de tes changements.","detail":"Revue de sécurité de tes changements."},{"id":"anthropic-5","type":"anthropic","command":"/simplify","description":"Nettoie et simplifie le code que tu viens de modifier.","detail":"Nettoie et simplifie le code que tu viens de modifier."},{"id":"anthropic-6","type":"anthropic","command":"/run","description":"Lance ton application pour voir un changement fonctionner.","detail":"Lance ton application pour voir un changement fonctionner."},{"id":"anthropic-7","type":"anthropic","command":"/init","description":"Crée le fichier CLAUDE.md qui présente ton projet à Claude.","detail":"Crée le fichier CLAUDE.md qui présente ton projet à Claude."},{"id":"anthropic-8","type":"anthropic","command":"/update-config","description":"Modifie les réglages : autorisations, variables, actions automatiques.","detail":"Modifie les réglages : autorisations, variables, actions automatiques."},{"id":"anthropic-9","type":"anthropic","command":"/fewer-permission-prompts","description":"Réduit les demandes d'autorisation répétitives.","detail":"Réduit les demandes d'autorisation répétitives."},{"id":"anthropic-10","type":"anthropic","command":"/model","description":"Change de modèle : Opus, Sonnet, Haiku.","detail":"Change de modèle : Opus, Sonnet, Haiku."},{"id":"anthropic-11","type":"anthropic","command":"/effort","description":"Règle le niveau de réflexion : faible à max.","detail":"Règle le niveau de réflexion : faible à max."},{"id":"anthropic-12","type":"anthropic","command":"/fast","description":"Active ou coupe le mode rapide.","detail":"Active ou coupe le mode rapide."},{"id":"anthropic-13","type":"anthropic","command":"/compact","description":"Résume la conversation pour libérer de la place.","detail":"Résume la conversation pour libérer de la place."},{"id":"anthropic-14","type":"anthropic","command":"/clear","description":"Repart d'une conversation vide.","detail":"Repart d'une conversation vide."},{"id":"anthropic-15","type":"anthropic","command":"/context","description":"Montre combien de place est utilisée.","detail":"Montre combien de place est utilisée."},{"id":"anthropic-16","type":"anthropic","command":"/usage","description":"Montre ta consommation et tes limites.","detail":"Montre ta consommation et tes limites."},{"id":"anthropic-17","type":"anthropic","command":"/tasks","description":"Montre les agents en cours, avec leur modèle et leur effort.","detail":"Montre les agents en cours, avec leur modèle et leur effort."},{"id":"anthropic-18","type":"anthropic","command":"/plugin","description":"Ajoute ou gère des plugins.","detail":"Ajoute ou gère des plugins."},{"id":"anthropic-19","type":"anthropic","command":"/help","description":"Aide et liste des commandes.","detail":"Aide et liste des commandes."}];
+const state={page:'dashboard',favorites:[],query:''};
+const key='skillbase_company_catalog_favorites_v1';
+try{state.favorites=JSON.parse(localStorage.getItem(key)||'[]')}catch{state.favorites=[]}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastTimer;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1700)}
+function persist(){try{localStorage.setItem(key,JSON.stringify(state.favorites))}catch{toast('Favoris non sauvegardés par le navigateur')}}
+function copyText(text){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>toast('Commande copiée')).catch(()=>fallbackCopy(text))}else fallbackCopy(text)}
+function fallbackCopy(text){const el=document.createElement('textarea');el.value=text;el.style.position='fixed';el.style.opacity='0';document.body.append(el);el.select();try{document.execCommand('copy');toast('Commande copiée')}catch{toast('Copie indisponible dans ce navigateur')}el.remove()}
+function row(c){const fav=state.favorites.includes(c.id);return `<article class="command" data-id="${esc(c.id)}"><div><div class="cmd-name">${esc(c.command)}</div>${c.who?`<span class="cmd-who">${esc(c.who)}</span>`:''}</div><div class="cmd-desc">${esc(c.description)}</div><div class="actions"><button class="icon-btn ${fav?'fav':''}" data-fav="${esc(c.id)}" title="${fav?'Retirer des favoris':'Ajouter aux favoris'}" aria-label="Favori">${ic(fav?'star-fill':'star')}</button><button class="icon-btn" data-copy="${esc(c.command)}" title="Copier la commande" aria-label="Copier">${ic('copy')}</button><button class="icon-btn" data-detail="${esc(c.id)}" title="Afficher le détail" aria-label="Détails">${ic('chevron')}</button></div><div class="detail" data-detail-panel="${esc(c.id)}" hidden>${c.who?`<b>Qui :</b> ${esc(c.who)}<br>`:''}<b>À quoi ça sert :</b> ${esc(c.description)}<br><b>Précision :</b> ${esc(c.detail||c.description)}<br><b>Où l'utiliser :</b> dans la zone de message de Claude, en saisissant la commande telle qu'elle apparaît ici.</div></article>`}
+
+// Une seule page visible à la fois ; l'adresse (#activite…) garde la page au rechargement.
+const PAGES=['dashboard','activite','discussions','equipe','campus','systeme','generateur','guide','anthropic','favoris','recherche'];
+const EXT=[]; // rendus des modules (modules/*.js), relancés avec chaque rendu et chaque rechargement de données
+function runExt(){for(const f of EXT){try{f()}catch(err){console.error('module',err)}}}
+const dashTabNow=()=>document.querySelector('[data-dash-tab].active')?.dataset.dashTab||'distribution';
+function showPage(p){if(!PAGES.includes(p))p='dashboard';state.page=p;document.querySelectorAll('.page').forEach(s=>s.hidden=s.dataset.page!==p);document.querySelectorAll('button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('#crumb').innerHTML='Bibliothèque <span style="color:#716b63">/</span> '+esc($(`.page[data-page="${p}"]`).dataset.title);if(p!=='recherche'&&location.hash!=='#'+p)history.replaceState(null,'','#'+p);window.scrollTo(0,0);render()}
+function render(){
+ const company=commands.filter(c=>c.type==='company'),anthropic=commands.filter(c=>c.type==='anthropic');
+ $('#companyList').innerHTML=equipeHTML(company);
+ $('#anthropicList').innerHTML=anthropic.map(row).join('');
+ const favs=commands.filter(c=>state.favorites.includes(c.id));$('#favList').innerHTML=favHTML(favs);$('#favEmpty').hidden=favs.length>0;
+ const q=state.query.trim().toLocaleLowerCase('fr');const found=q?commands.filter(c=>[c.command,c.who||'',c.description,c.detail||''].join(' ').toLocaleLowerCase('fr').includes(q)):[];
+ $('#searchList').innerHTML=found.map(row).join('');$('#searchEmpty').hidden=found.length>0;$('#searchTitle').textContent=`${found.length} résultat${found.length>1?'s':''} pour « ${state.query.trim()} »`;
+ renderDashboard(dashTabNow());
+ runExt();
+}
+function renderDashboard(tab='distribution'){
+ const total=commands.length,company=commands.filter(c=>c.type==='company'),anthropic=commands.filter(c=>c.type==='anthropic');
+ const list=missions(),now=Date.now(),busy=list.filter(m=>m.start&&!m.stop&&now-m.start<STALE).length;
+ const cards=[
+  {label:'Commandes référencées',value:total,foot:'Total du catalogue',color:'#c3c8cf'},
+  {label:'Rôles entreprise',value:company.length,foot:'Équipe et tableau de bord',color:'#55d99a'},
+  {label:'Commandes Anthropic',value:anthropic.length,foot:'Outils et raccourcis',color:'#b86a3d'},
+  {label:'Missions notées',value:list.length,foot:busy?busy+' en cours maintenant':'Personne ne travaille',color:'#e2a066'}
+ ];
+ $('#dashKpis').innerHTML=cards.map(c=>`<article class="dash-kpi" style="--kpi-color:${c.color}"><div class="dash-kpi-label"><i class="dash-dot"></i>${esc(c.label)}</div><div class="dash-kpi-value">${c.value}</div><div class="dash-kpi-foot">${esc(c.foot)}</div></article>`).join('');
+ document.querySelectorAll('[data-dash-tab]').forEach(b=>{const active=b.dataset.dashTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});
+ if(tab==='team'){
+  $('#dashPanelTitle').textContent='Les membres de ton équipe';
+  $('#dashChart').innerHTML=`<div class="dash-team-grid">${company.map(c=>`<div class="dash-team-item"><div class="dash-team-avatar">${esc((c.who||c.command).trim().charAt(0).toUpperCase())}</div><div class="dash-team-text"><div class="dash-team-command">${esc(c.command)}</div><div class="dash-team-name">${esc(c.who||'Rôle de l’équipe')} · ${esc(c.description)}</div></div><button class="dash-team-copy" data-copy="${esc(c.command)}">Copier</button></div>`).join('')}</div>`;
+ }else{
+  $('#dashPanelTitle').textContent='Répartition des commandes';
+  const groups=[{label:'Équipe entreprise',items:company,color:'#c3c8cf'},{label:'Anthropic',items:anthropic,color:'#bd7aff'}];
+  $('#dashChart').innerHTML=groups.map(g=>`<div class="dash-bar-row"><div class="dash-bar-label">${esc(g.label)}</div><div class="dash-bar-track"><div class="dash-bar-fill" style="--bar-color:${g.color};width:${total?g.items.length/total*100:0}%"></div></div><div class="dash-bar-value">${g.items.length} <span style="color:#777;font-size:10px">/ ${total}</span></div></div>`).join('');
+ }
+}
+
+// Données écrites hors de Claude (zéro token) et relues toutes les 5 s par <script> (fetch est bloqué en file://) :
+//   donnees/activite.js : une ligne J({...}) par lancement/fin de membre (hook journal-hook.js)
+//   donnees/limites.js  : LIMITES({...}), tes % de limite à chaque réponse de Claude (panneau de l'app)
+let journal=[],limits=null,actTab='history';
+const memberName=a=>commands.find(c=>c.command==='/'+a)?.who||a;
+const fmtTok=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' M':n>=1e3?(n/1e3).toFixed(1).replace('.',',')+' k':String(n);
+const fmtDur=ms=>{const s=Math.max(0,Math.round(ms/1000));return s<60?s+' s':s<3600?Math.floor(s/60)+' min '+String(s%60).padStart(2,'0'):Math.floor(s/3600)+' h '+String(Math.floor(s%3600/60)).padStart(2,'0')};
+const fmtMin=ms=>{const m=Math.max(1,Math.round(ms/60000));return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+const STALE=6*3600e3; // shortcut: un lancement sans fin depuis 6 h est tenu pour interrompu (session fermée en plein travail)
+// Un agent repris par SendMessage garde le même id : chaque reprise est une nouvelle mission, et ses tokens
+// (cumulés dans son transcript) sont ramenés à la différence avec la fin précédente.
+function missions(){const by=new Map(),cur=new Map(),prev=new Map();let k=0;for(const r of journal.filter(counted)){let key=cur.get(r.id),m=key&&by.get(key);if(!m||(r.t==='start'&&m.stop)){key=m?r.id+'#'+(++k):r.id;m={id:key,agent:r.agent,sid:r.sid,kind:r.kind};by.set(key,m);cur.set(r.id,key)}if(r.t==='start')m.start=Date.parse(r.at);else{let tok=r.tokens;const p=prev.get(r.id);if(tok&&p&&tok.in>=p.in&&tok.out>=p.out)tok={in:tok.in-p.in,out:tok.out-p.out,cache:Math.max(0,tok.cache-p.cache)};if(r.tokens)prev.set(r.id,r.tokens);Object.assign(m,{stop:Date.parse(r.at),tokens:tok,model:r.model,msg:r.msg,ctx:r.ctx,win:r.win})}}return[...by.values()].sort((a,b)=>(b.start||b.stop)-(a.start||a.stop))}
+// Temps estimé d'une mission : médiane des 15 dernières missions du même membre (sinon de l'équipe), modules/estimation.js.
+function estimate(list,m){const e=window.ESTIM&&ESTIM.mission(list,m);return e?e.med:null}
+const fmtFourchette=e=>{const a=fmtMin(e.p25),b=fmtMin(e.p75);return a===b?'~'+a:a+' à '+b};
+function liveChip(list,m,now){const e=window.ESTIM&&ESTIM.mission(list,m),spent=now-m.start,av=e&&ESTIM.avancement(e,spent);
+ const base=`<i></i>${esc(memberName(m.agent))} travaille · ${fmtDur(spent)}`;
+ if(!av)return `<span class="act-chip">${base} · pas encore d’estimation (il faut 3 missions terminées)</span>`;
+ const quoi=e.source==='membre'?`d’habitude ${fmtFourchette(e)} (${e.n} missions)`:`l’équipe met ${fmtFourchette(e)} (${e.n} missions)`;
+ const fin=av.etat==='normal'?`reste ~${fmtMin(av.reste)} · fin vers ${new Date(now+av.reste).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`:av.etat==='bientot'?'devrait finir bientôt':`plus long que d’habitude (+${fmtMin(av.depasse)})`;
+ return `<span class="act-chip act-${av.etat}" title="Estimation d’après ${esc(quoi)} : la barre montre l’avancement par rapport à la durée habituelle">${base} · ${quoi} · <b class="act-fin">${fin}</b> <span class="act-eta ${av.etat==='long'?'over':''}"><b style="width:${av.pct}%"></b></span></span>`}
+function renderActivity(){
+ const now=Date.now(),list=missions();
+ const running=list.filter(m=>m.start&&!m.stop&&now-m.start<STALE);
+ $('#actLive').innerHTML=running.length?running.map(m=>liveChip(list,m,now)).join(''):'<span class="act-chip idle"><i></i>Personne ne travaille en ce moment</span>';
+ document.querySelectorAll('[data-act-tab]').forEach(b=>{const on=b.dataset.actTab===actTab;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});
+ $('#actFoot').textContent=`${list.length} mission${list.length>1?'s':''} notée${list.length>1?'s':''} automatiquement par un hook · temps estimé d’après les 15 dernières missions de chaque membre (fourchette du quart au trois-quarts des durées, missions de plus de 3 h écartées) · aucun token consommé.`;
+ if(!list.length){$('#actTitle').textContent='Historique des missions';$('#actChart').innerHTML='<div class="empty" style="margin:0">Aucune mission notée pour l’instant. Lance /patron ou un membre : il apparaîtra ici tout seul.</div>';return}
+ if(actTab==='tokens'){
+  $('#actTitle').textContent='Tokens par membre, par secteur';
+  const tot={};for(const m of list){const t=tot[m.agent]||(tot[m.agent]={n:0,tok:0,cache:0});t.n++;const k=missionTok(m);t.tok+=k.tok;t.cache+=k.cache}
+  const rows=Object.entries(tot).sort((a,b)=>sectOrder(a[0])-sectOrder(b[0])||b[1].tok-a[1].tok),max=Math.max(1,...rows.map(r=>r[1].tok)),colors=['#c3c8cf','#55d99a','#e2a066','#b86a3d','#ff7d9c','#8e9aab','#e6d35a'];
+  const head=(a,i)=>{const s=secteurOf(a);if(i&&secteurOf(rows[i-1][0]).id===s.id)return'';const st=rows.filter(r=>secteurOf(r[0]).id===s.id).reduce((x,r)=>x+r[1].tok,0);return `<div class="ext-group-head"><span>${ic(s.icone)} ${esc(s.nom)}</span><span>${fmtTok(st)} tokens</span></div>`};
+  $('#actChart').innerHTML=rows.map(([a,t],i)=>head(a,i)+`<div class="dash-bar-row ${opener('member',a)} title="${esc(fmtTok(t.cache))} tokens relus depuis le cache, non comptés dans la barre · clique pour la courbe"><div class="dash-bar-label">${esc(memberName(a))} <span style="color:#777">· ${t.n} mission${t.n>1?'s':''}</span></div><div class="dash-bar-track"><div class="dash-bar-fill" style="--bar-color:${colors[i%colors.length]};width:${t.tok/max*100}%"></div></div><div class="dash-bar-value">${fmtTok(t.tok)}</div></div>${slot('member',a,an=>memberCharts(a,null,an))}`).join('');
+ }else{
+  $('#actTitle').textContent='Historique des missions';
+  $('#actChart').innerHTML='<div class="act-list">'+list.slice(0,40).map(m=>{const when=new Date(m.start||m.stop).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});const e=estimate(list,m),est=e?' · est. ~'+fmtMin(e):'';const st=m.stop?`${fmtDur(m.stop-(m.start||m.stop))}${est}${missionTok(m).tok?' · '+fmtTok(missionTok(m).tok)+' tok':''}${m.ctx?' · contexte <span style="color:'+ctxColor(m.ctx/m.win*100)+'">'+Math.round(m.ctx/m.win*100)+' %</span>':''}`:(now-m.start<STALE?'<span class="act-state">en cours</span>'+est:'<span class="act-state off">interrompu</span>');return `<div class="act-row ${opener('mission',m.id)}><span class="act-when">${esc(when)}</span><span class="act-who" title="${esc(secteurOf(m.agent).nom)}">${ic(secteurOf(m.agent).icone)} ${esc(memberName(m.agent))}</span><span class="act-msg" title="${esc(m.msg||'')}">${esc(m.msg||m.model||'')}</span><span class="act-meta">${st}</span></div>${slot('mission',m.id,an=>memberCharts(m.agent,m.id,an))}`}).join('')+'</div>';
+ }
+}
+const LIM_NAMES={five_hour:'Limite de 5 heures',seven_day:'Hebdomadaire · tous les modèles'};
+function limReset(l,now){if(!l.resetsAt)return'';const d=new Date(l.resetsAt);if(d<now)return'Remise à zéro passée · nouvelle mesure à la prochaine réponse';const t=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===new Date(now).toDateString()?'Réinitialisation à '+t:'Réinitialisation le '+d.toLocaleDateString('fr-FR',{weekday:'short'})+' '+t}
+// « À ce rythme » : pente des mesures récentes (modules/estimation.js), comparée à la réinitialisation.
+function limEta(l,now){const r=window.ESTIM&&ESTIM.limite(limits.hist,l.kind,now,l.resetsAt);const hm=t=>{const d=new Date(t);return (d.toDateString()===new Date(now).toDateString()?'':d.toLocaleDateString('fr-FR',{weekday:'short'})+' ')+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+ if(!r)return '<div class="lim-eta">Rythme : pas encore assez de mesures récentes</div>';
+ const v=(r.parHeure>=0?'+':'')+r.parHeure.toFixed(r.parHeure<10?1:0).replace('.',',')+' %/h';
+ if(l.percentUsed>=100)return '<div class="lim-eta lim-eta-rouge">Limite atteinte</div>';
+ if(r.parHeure<0.05)return `<div class="lim-eta lim-eta-ok">Stable (${v}) : pas d’épuisement prévu</div>`;
+ if(!r.avantReset)return `<div class="lim-eta lim-eta-ok">À ce rythme (${v}), 100 % après la réinitialisation : tu ne seras pas bloqué</div>`;
+ return `<div class="lim-eta lim-eta-rouge" title="Calculé sur ${r.mesures} mesures depuis ${hm(r.depuis)}">À ce rythme (${v}), 100 % vers ${hm(r.eta)}, dans ~${fmtMin(r.eta-now)}, avant la réinitialisation</div>`}
+function renderLimits(){
+ const now=Date.now(),list=(limits?.limits||[]).slice().sort((a,b)=>(a.kind==='five_hour'?0:1)-(b.kind==='five_hour'?0:1));
+ const color=p=>p>=90?'#ff6b6b':p>=70?'#e2a066':'#c3c8cf';
+ if(!list.length){$('#limits').innerHTML='<div class="empty" style="margin:0;grid-column:1/-1">Pas encore de mesure. Ta limite s’affiche après la prochaine réponse de Claude, dans une session ouverte après l’installation.</div>';$('#sideLimits').innerHTML='';$('#limFoot').textContent='';return}
+ $('#limits').innerHTML=list.map(l=>`<div class="lim-card ${opener('limit','all')} title="Clique pour la courbe de ta limite"><div class="lim-top"><span class="lim-name">${esc(LIM_NAMES[l.kind]||l.kind)}</span><span class="lim-pct">${Math.round(l.percentUsed)} %</span></div><div class="lim-reset">${esc(limReset(l,now))}</div>${limEta(l,now)}<div class="lim-track"><div class="lim-fill" style="--lim-color:${color(l.percentUsed)};width:${Math.min(100,l.percentUsed)}%"></div></div></div>`).join('')+slot('limit','all',an=>limitCharts(an));
+ $('#sideLimits').innerHTML=list.map(l=>`<div class="side-lim">${esc(l.kind==='five_hour'?'Limite 5 h':l.kind==='seven_day'?'Hebdomadaire':l.kind)} <b>${Math.round(l.percentUsed)} %</b><div class="lim-track"><div class="lim-fill" style="--lim-color:${color(l.percentUsed)};width:${Math.min(100,l.percentUsed)}%"></div></div></div>`).join('');
+ const age=now-Date.parse(limits.at);$('#limFoot').textContent=`Mesuré il y a ${age<60000?'moins d’une minute':fmtMin(age)} · mis à jour à chaque réponse de Claude, sans token${age>3600e3?' · aucune réponse depuis, la valeur peut avoir changé':''}.`;
+}
+// Requêtes (donnees/requetes.js, une ligne R({...}) par requête) et mémoire de conversation (donnees/session.js),
+// écrites par le panneau de l'app avec les mesures de l'app elle-même : zéro token.
+let requests=[],sessions=[],reqTab='list';
+const reqTok=r=>r.in+r.cw+r.out;
+const fmtUsd=n=>n===0?'0 $':n<0.01?'< 0,01 $':n.toFixed(2).replace('.',',')+' $';
+const shortModel=m=>(m||'').replace(/^claude-/,'').replace(/-\d{8}$/,'');
+const ctxColor=p=>p>=85?'#ff6b6b':p>=60?'#e2a066':'#55d99a';
+function renderRequests(){
+ const now=new Date(),today=now.toDateString(),list=requests.filter(counted).reverse(),day=list.filter(r=>new Date(r.at).toDateString()===today),mine=day.filter(r=>!r.ag);
+ const tok=day.reduce((s,r)=>s+reqTok(r),0),cache=day.reduce((s,r)=>s+r.cr,0),usd=day.reduce((s,r)=>s+(r.usd||0),0),qt=window.ESTIM?ESTIM.quartiles(day.map(r=>r.ms)):{med:0,p90:0},longest=day.reduce((m,r)=>Math.max(m,r.ms),0);
+ const cards=[
+  {label:'Requêtes aujourd’hui',value:mine.length,foot:`+ ${day.length-mine.length} d’agents · ${list.length} en tout${excluded.size?' (filtrées)':''}`,color:'#c3c8cf'},
+  {label:'Tokens aujourd’hui',value:fmtTok(tok),foot:`+ ${fmtTok(cache)} relus depuis le cache`,color:'#55d99a'},
+  {label:'Temps médian par requête',value:day.length?fmtDur(qt.med):'—',foot:day.length?`9 sur 10 en moins de ${fmtDur(qt.p90)} · la plus longue : ${fmtDur(longest)}`:'aucune requête aujourd’hui',color:'#e2a066'},
+  {label:'Coût équivalent API',value:day.length?fmtUsd(usd):'—',foot:'estimation, inclus dans ton forfait',color:'#b86a3d'}
+ ];
+ $('#reqKpis').innerHTML=cards.map(c=>`<article class="dash-kpi" style="--kpi-color:${c.color}"><div class="dash-kpi-label"><i class="dash-dot"></i>${esc(c.label)}</div><div class="dash-kpi-value">${esc(c.value)}</div><div class="dash-kpi-foot">${esc(c.foot)}</div></article>`).join('');
+ document.querySelectorAll('[data-req-tab]').forEach(b=>{const on=b.dataset.reqTab===reqTab;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});
+ $('#reqFoot').textContent='Une ligne par message envoyé à Claude (skills compris) et par agent · durée, tokens, coût et contexte mesurés par l’app · aucun token consommé.';
+ if(!list.length){$('#reqTitle').textContent='Dernières requêtes';$('#reqChart').innerHTML='<div class="empty" style="margin:0">Aucune requête notée pour l’instant. Elles apparaissent après ta prochaine question à Claude, dans une session ouverte après l’installation.</div>';return}
+ if(reqTab==='days'){
+  $('#reqTitle').textContent='7 derniers jours';
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(now);d.setDate(d.getDate()-6+i);const rs=list.filter(r=>new Date(r.at).toDateString()===d.toDateString());return{key:d.toDateString(),label:d.toLocaleDateString('fr-FR',{weekday:'short',day:'2-digit'}),n:rs.length,tok:rs.reduce((s,r)=>s+reqTok(r),0),ms:rs.reduce((s,r)=>s+r.ms,0)}});
+  const max=Math.max(1,...days.map(d=>d.tok));
+  $('#reqChart').innerHTML=days.map(d=>`<div class="dash-bar-row ${opener('day',d.key)} title="Clique pour la courbe de cette journée"><div class="dash-bar-label">${esc(d.label)} <span style="color:#777">· ${d.n} req. · ${d.ms?fmtMin(d.ms):'0 min'}</span></div><div class="dash-bar-track"><div class="dash-bar-fill" style="--bar-color:#c3c8cf;width:${d.tok/max*100}%"></div></div><div class="dash-bar-value">${fmtTok(d.tok)}</div></div>${slot('day',d.key,an=>dayCharts(d.key,an))}`).join('');
+ }else{
+  $('#reqTitle').textContent='Dernières requêtes';
+  $('#reqChart').innerHTML='<div class="act-list">'+list.slice(0,40).map(r=>{const when=new Date(r.at).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});return `<div class="req-row ${opener('req',r.at)} title="Clique pour les courbes · Entrée ${esc(fmtTok(r.in+r.cw))} · sortie ${esc(fmtTok(r.out))} · cache relu ${esc(fmtTok(r.cr))}${r.usd!=null?' · ≈ '+esc(fmtUsd(r.usd)):''}${r.ctx!=null?' · mémoire '+Math.round(r.ctx)+' %':''}"><span class="act-when">${esc(when)}</span><span class="req-ask">${r.ag?'<span class="ag-tag">agent · '+esc(r.ag)+'</span>':''}${esc(r.ask)}${r.ab?' <span class="act-state off">interrompue</span>':''}</span><span class="req-proj">${esc(r.proj||'')} · ${esc(shortModel(r.model))}</span><span class="act-meta">${fmtDur(r.ms)} · ${fmtTok(reqTok(r))} tok${r.ctx!=null?' · <span style="color:'+ctxColor(r.ctx)+'">'+Math.round(r.ctx)+' %</span>':''}</span></div>${slot('req',r.at,an=>reqCharts(r,an))}`}).join('')+'</div>';
+ }
+}
+// Contexte par discussion : une ligne par discussion Claude, avec sa barre de contexte qui se charge.
+// Sources : requetes.js (chaque requête porte sa discussion « sid ») et sessions.js (détail comme /context).
+const seenBars=new Set(); // la barre ne se « charge » qu'à la première apparition, pas à chaque rechargement
+// Discussions exclues (on garde les exclues : une nouvelle discussion est prise en compte d'office).
+const DISC_KEY='skillbase_discussions_exclues_v1';
+let excluded=new Set();try{excluded=new Set(JSON.parse(localStorage.getItem(DISC_KEY)||'[]'))}catch{excluded=new Set()}
+// donnees/discussions.js (écrit par le panneau) : nom de chaque discussion dans l'app, et live:false si elle a été supprimée.
+let discMeta=new Map(),syncAt=null;
+// Alerte : la liste des discussions n'est tenue à jour que par une session Claude dont le panneau est à jour.
+function renderSyncAlert(){
+ const el=$('#syncAlert'),age=syncAt?Date.now()-Date.parse(syncAt):Infinity,stale=requests.length>0&&age>60000;
+ el.hidden=!stale;
+ if(stale)el.innerHTML=`<strong>Les discussions supprimées ne sont plus détectées</strong> ${syncAt?'depuis '+fmtMin(age):''} : aucune session Claude ouverte n’a le panneau à jour. Dans Claude, tape <code>/reload-plugins</code> (ou ouvre une nouvelle discussion), puis clique sur Actualiser.`;
+}
+// Masquées : discussions archivées ou supprimées dans l'app. L'app ne l'indique pas aux mods (vérifié dans son API) :
+// on les masque à la main (bouton « Masquer »), plus la liste de départ donnees/masquees.js. Annulable dans le menu.
+const HIDE_KEY='skillbase_discussions_masquees_v1';
+let hiddenDisc=new Set(),hiddenSeed=[];try{hiddenDisc=new Set(JSON.parse(localStorage.getItem(HIDE_KEY)||'[]'))}catch{hiddenDisc=new Set()}
+let showHidden=false;
+const masked=sid=>hiddenDisc.has(sid)||hiddenSeed.includes(sid)&&!hiddenDisc.has('!'+sid);
+function setMasked(sids,on){for(const s of sids){if(on){hiddenDisc.add(s);hiddenDisc.delete('!'+s)}else{hiddenDisc.delete(s);if(hiddenSeed.includes(s))hiddenDisc.add('!'+s)}}try{localStorage.setItem(HIDE_KEY,JSON.stringify([...hiddenDisc]))}catch{toast('Choix non sauvegardé par le navigateur')}rerenderAll();renderDashboard(dashTabNow())}
+const gone=sid=>discMeta.get(sid)?.live===false||masked(sid);
+// Vue « une seule discussion » : tous les onglets ne montrent qu'elle (clé = son nom dans l'app, sinon sa session).
+const FOCUS_KEY='skillbase_discussion_vue_v1';
+let focusKey=null;try{focusKey=localStorage.getItem(FOCUS_KEY)||null}catch{focusKey=null}
+const discKey=sid=>{const t=discMeta.get(sid)?.title;return t?'t:'+t:'s:'+sid};
+function setFocus(k){focusKey=k||null;try{k?localStorage.setItem(FOCUS_KEY,k):localStorage.removeItem(FOCUS_KEY)}catch{toast('Choix non sauvegardé par le navigateur')}rerenderAll();renderDashboard(dashTabNow());toast(k?'Vue : une seule discussion · tous les onglets la suivent':'Vue : ensemble des discussions')}
+const counted=x=>{const s=x.sid||'?';return !gone(s)&&(focusKey?discKey(s)===focusKey:!excluded.has(s))};
+function setExcluded(next){excluded=next;try{localStorage.setItem(DISC_KEY,JSON.stringify([...excluded]))}catch{toast('Choix non sauvegardé par le navigateur')}rerenderAll();renderDashboard(dashTabNow())}
+function renderPicker(){
+ const list=discussions(),on=list.filter(d=>!d.sids.every(s=>excluded.has(s))).length,sum=$('#discSummary');
+ // Discussion de la vue disparue (supprimée, masquée) : retour à l'ensemble, une fois les noms de l'app chargés.
+ if(focusKey&&discMeta.size&&list.length&&!list.some(d=>discKey(d.sid)===focusKey)){focusKey=null;try{localStorage.removeItem(FOCUS_KEY)}catch{}}
+ sum.textContent=!list.length?'Discussions : aucune':focusKey?'Discussions : vue d’une seule':on===list.length?`Discussions : toutes (${list.length})`:`Discussions : ${on} / ${list.length}`;
+ sum.classList.toggle('filtered',!!list.length&&(on<list.length||!!focusKey));
+ const sel=$('#discFocus');
+ if(sel&&document.activeElement!==sel){sel.innerHTML=`<option value="">Ensemble · ${on===list.length?'toutes les discussions':on+' / '+list.length+' cochées'}</option>`+list.map(d=>{const k=discKey(d.sid);return `<option value="${esc(k)}"${k===focusKey?' selected':''}>${esc(d.title.length>60?d.title.slice(0,59)+'…':d.title)}</option>`}).join('');sel.classList.toggle('filtered',!!focusKey)}
+ document.body.classList.toggle('vue-discussion',!!focusKey);
+ const hid=hiddenList();
+ $('#discList').innerHTML=(list.length?list.map(d=>`<label class="disc-item"><input type="checkbox" data-disc="${esc(d.sids.join(','))}" ${d.sids.every(s=>excluded.has(s))?'':'checked'}${focusKey?' disabled':''}><span>${esc(d.title)}<small>${esc(d.last.proj||'')} · ${d.reqs.length} requête${d.reqs.length>1?'s':''} · ${esc(new Date(d.at).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</small></span><button type="button" class="disc-act" data-mask="${esc(d.sids.join(','))}" title="Archivée ou supprimée dans l’app : la retirer du tableau">Masquer</button></label>`).join(''):'<p class="disc-note">Aucune discussion notée pour l’instant.</p>')
+  +(hid.length?`<button type="button" class="disc-act" data-show-hidden style="margin:8px 4px 0">${showHidden?'Cacher':'Afficher'} les masquées (${hid.length})</button>`+(showHidden?hid.map(h=>`<div class="disc-item off"><span>${esc(h.title)}<small>masquée · ${h.n} requête${h.n>1?'s':''}</small></span><button type="button" class="disc-act" data-unmask="${esc(h.sids.join(','))}">Réafficher</button></div>`).join(''):''):'');
+}
+// Une discussion de l'app peut contenir plusieurs sessions (reprise après une limite, une compaction…) : elles portent
+// le même nom dans l'app. On les regroupe en une seule ligne ; d.sid = la session la plus récente, d.sids = toutes.
+function discussions(){
+ const by=new Map();
+ for(const r of requests){const s=r.sid||'?',t=discMeta.get(s)?.title,k=t?'t:'+t:'s:'+s;const d=by.get(k)||{sid:s,sids:[],reqs:[],agents:0};if(!d.sids.includes(s))d.sids.push(s);if(r.ag)d.agents++;else d.reqs.push(r);by.set(k,d)}
+ // Réponse en cours sans requête terminée (nouvelle discussion) : elle apparaît quand même.
+ for(const x of sessions){if(!x.busy||gone(x.sid))continue;const t=discMeta.get(x.sid)?.title,k=t?'t:'+t:'s:'+x.sid;if(!by.has(k))by.set(k,{sid:x.sid,sids:[x.sid],reqs:[],agents:0,pending:{at:x.at,proj:x.proj,model:x.model,sid:x.sid,ask:t||'Nouvelle discussion'}});else if(!by.get(k).sids.includes(x.sid))by.get(k).sids.push(x.sid)}
+ return [...by.values()].map(d=>({...d,sids:d.sids.filter(s=>!gone(s)),reqs:d.reqs.filter(r=>!gone(r.sid||'?')).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at))})).filter(d=>d.reqs.length||d.pending).map(d=>{const last=d.reqs[d.reqs.length-1]||d.pending,sid=last.sid||'?',infos=d.sids.map(s=>sessions.find(x=>x.sid===s)).filter(Boolean),info=sessions.find(x=>x.sid===sid);
+  // La date la plus récente entre la dernière requête finie et une réponse en cours (« busy » de moins de 6 h).
+  const busy=infos.find(x=>x.busy&&Date.now()-Date.parse(x.at)<216e5),at=Math.max(Date.parse(last.at)+(last.ms||0),info?Date.parse(info.at):0,busy?Date.parse(busy.at):0);
+  return {...d,sid,title:discMeta.get(sid)?.title||(d.reqs[0]||last).ask,last,info,busy,p:info?.percent??last.ctx??0,at}}).sort((a,b)=>b.at-a.at);
+}
+const isOff=d=>focusKey?discKey(d.sid)!==focusKey:d.sids.every(s=>excluded.has(s));
+// Discussions masquées, regroupées par nom comme les autres (pour les réafficher).
+function hiddenList(){const by=new Map();for(const r of requests){const s=r.sid||'?';if(!masked(s)||discMeta.get(s)?.live===false||r.ag)continue;const t=discMeta.get(s)?.title||r.ask,h=by.get(t)||{title:t,sids:[],n:0};if(!h.sids.includes(s))h.sids.push(s);h.n++;by.set(t,h)}return [...by.values()]}
+function renderSessions(){
+ const list=discussions();
+ if(!list.length){$('#memChart').innerHTML='<div class="empty" style="margin:0">Le contexte de chaque discussion s’affiche après ta prochaine question à Claude.</div>';$('#memFoot').textContent='';return}
+ $('#memChart').innerHTML='<div class="ctx-list">'+list.slice(0,12).map(d=>{const p=d.p,first=!seenBars.has(d.sid);seenBars.add(d.sid);const age=Date.now()-d.at;
+  return `<div class="ctx-row ${isOff(d)?'off ':''}${opener('sess',d.sid)} title="Clique pour la courbe et le détail de cette discussion"><div class="ctx-title"><input type="checkbox" class="disc-check" data-disc="${esc(d.sids.join(','))}" ${isOff(d)?'':'checked'}${focusKey?' disabled':''} aria-label="Prendre en compte cette discussion" title="Prendre en compte cette discussion">${esc(d.title)}<small>${esc(d.last.proj||'')} · ${esc(shortModel(d.info?.model||d.last.model))} · ${d.reqs.length} requête${d.reqs.length>1?'s':''}${d.agents?' · '+d.agents+' d’agents':''} · ${d.busy?'<span class="act-state">réponse en cours</span> depuis '+fmtMin(Date.now()-Date.parse(d.busy.at)):'il y a '+(age<60000?'moins d’1 min':fmtMin(age))}</small></div><div class="ctx-bar" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100" aria-label="Contexte rempli"><div class="ctx-fill ${first?'load':''}" style="--p:${Math.min(100,p)}%;--c:${ctxColor(p)}"></div></div><div class="ctx-pct" style="color:${ctxColor(p)}">${Math.round(p)} %</div></div>${slot('sess',d.sid,an=>sessionCharts(d,an))}`}).join('')+'</div>';
+ $('#memFoot').textContent=`${list.length} discussion${list.length>1?'s':''} · contexte mesuré par l’app après chaque réponse (estimation locale, comme /context) · vert < 60 %, orange < 85 %, rouge = Claude va bientôt résumer (/compact) · aucun token consommé.`;
+}
+// ── Courbes au clic : chaque ligne s'ouvre sur ses graphiques en courbe brisée ─────────────
+// Une seule ligne ouverte à la fois ; elle reste ouverte quand les données se rechargent (toutes les 5 s).
+let openRow=null; // {kind,key,phase:'loading'|'anim'|'static'}
+const isOpen=(k,key)=>!!openRow&&openRow.kind===k&&openRow.key===key;
+const opener=(k,key)=>`clickable" data-open="${k}" data-key="${esc(key)}" tabindex="0" role="button" aria-expanded="${isOpen(k,key)}"`;
+function slot(k,key,build){if(!isOpen(k,key))return'';return `<div class="row-chart">${openRow.phase==='loading'?'<div class="chart-loading" role="status"><span></span>Chargement du graphique…</div>':build(openRow.phase==='anim')}</div>`}
+function rerenderAll(){renderActivity();renderRequests();renderLimits();renderSessions();renderPicker();runExt()}
+function toggleRow(k,key){
+ if(isOpen(k,key)){openRow=null;rerenderAll();return}
+ openRow={kind:k,key,phase:'loading'};rerenderAll();
+ setTimeout(()=>{if(isOpen(k,key)){openRow.phase='anim';rerenderAll();openRow.phase='static'}},420);
+}
+const C1='#c8733a',C2='#d95926'; // couleurs validées (daltonisme, fond sombre)
+const CH=new Map();
+const openTables=new Set(); // tableaux « Voir les valeurs » restés ouverts malgré le rechargement
+document.addEventListener("toggle",e=>{const d=e.target;if(d.matches?.("details[data-for]"))d.open?openTables.add(d.dataset.for):openTables.delete(d.dataset.for)},true);
+const niceMax=v=>{if(v<=0)return 1;const p=10**Math.floor(Math.log10(v)),f=v/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p};
+const fmtPct=v=>Math.round(v)+' %';
+const axisDate=t=>new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+// Une courbe : un seul axe des y ; deux mesures d'unités différentes = deux graphiques côte à côte.
+function lineChart(id,title,xs,series,fmt,{hi=-1,anim=false,max=null,time=false,wide=false}={}){
+ const W=wide?720:300,H=wide?200:180,L=44,R=12,T=10,B=24,n=xs.length;
+ const vals=series.flatMap(s=>s.ys.filter(v=>v!=null));
+ if(!vals.length)return `<figure class="lc"><figcaption>${esc(title)}</figcaption><div class="dash-kpi-foot">Pas encore de valeur à tracer.</div></figure>`;
+ const vm=Math.max(...vals)*1.05,u=vm>=60000?60000:1000; // durées : graduations rondes en minutes ou secondes
+ const top=max??(time?niceMax(vm/u)*u:niceMax(vm));
+ const X=i=>n<2?L+(W-L-R)/2:L+i*(W-L-R)/(n-1),Y=v=>T+(H-T-B)*(1-v/top);
+ CH.set(id,{W,xs,series,fmt,pos:xs.map((_,i)=>X(i))});
+ const grid=[0,.5,1].map(f=>`<line x1="${L}" x2="${W-R}" y1="${Y(top*f)}" y2="${Y(top*f)}" stroke="#262626" stroke-width="1"/><text x="${L-6}" y="${Y(top*f)+3.5}" text-anchor="end" class="lc-ax">${esc(fmt(top*f))}</text>`).join('');
+ const ticks=[...new Set([0,Math.floor((n-1)/2),n-1])].filter(i=>i>=0).map((i,j,a)=>`<text x="${X(i)}" y="${H-8}" text-anchor="${a.length>1&&j===0?'start':a.length>1&&j===a.length-1?'end':'middle'}" class="lc-ax">${esc(xs[i])}</text>`).join('');
+ const lines=series.map(s=>{let d='',pen=false;s.ys.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true});
+  const last=s.ys.map((v,i)=>[v,i]).filter(p=>p[0]!=null).pop();
+  return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${s.dash?'stroke-dasharray="5 4"':`pathLength="1" class="${anim?'draw':''}"`}/>`+
+   (last?`<circle cx="${X(last[1])}" cy="${Y(last[0])}" r="4" fill="${s.color}" stroke="#0d0d0d" stroke-width="2"/>`:'')+
+   (hi>=0&&s.ys[hi]!=null?`<circle cx="${X(hi)}" cy="${Y(s.ys[hi])}" r="5.5" fill="${s.color}" stroke="#f0f0f0" stroke-width="2"/>`:'')}).join('');
+ const legend=series.length>1?series.map(s=>`<span class="lc-key" style="--c:${s.color}"><i class="${s.dash?'dash':''}"></i>${esc(s.name)}</span>`).join(''):'';
+ const table=`<details data-for="${id}" ${openTables.has(id)?"open":""}><summary>Voir les valeurs</summary><table><tr><th>Quand</th>${series.map(s=>`<th>${esc(s.name)}</th>`).join('')}</tr>${xs.map((x,i)=>`<tr><td>${esc(x)}</td>${series.map(s=>`<td>${s.ys[i]==null?'—':esc(fmt(s.ys[i]))}</td>`).join('')}</tr>`).join('')}</table></details>`;
+ return `<figure class="lc" data-chart="${id}"><figcaption>${esc(title)} ${legend}</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">${grid}${ticks}<line class="lc-cross" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="#8a8a8a" stroke-width="1" visibility="hidden"/>${lines}<rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent" class="lc-hit"/></svg><div class="lc-tip" hidden></div>${table}</figure>`;
+}
+document.addEventListener('pointermove',e=>{
+ const fig=e.target.closest?.('.lc[data-chart]');document.querySelectorAll('.lc-tip:not([hidden])').forEach(t=>{if(t.parentElement!==fig){t.hidden=true;t.parentElement.querySelector('.lc-cross')?.setAttribute('visibility','hidden')}});
+ if(!fig||!e.target.closest('svg'))return;const c=CH.get(fig.dataset.chart);if(!c)return;
+ const r=fig.querySelector('svg').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*c.W;
+ let i=0;c.pos.forEach((p,j)=>{if(Math.abs(p-x)<Math.abs(c.pos[i]-x))i=j});
+ const cross=fig.querySelector('.lc-cross');cross.setAttribute('x1',c.pos[i]);cross.setAttribute('x2',c.pos[i]);cross.setAttribute('visibility','visible');
+ const tip=fig.querySelector('.lc-tip');tip.hidden=false;tip.style.left=Math.min(85,Math.max(15,c.pos[i]/c.W*100))+'%';
+ tip.innerHTML=`<b>${esc(c.xs[i])}</b>`+c.series.map(s=>`<div><i style="--c:${s.color}"></i>${esc(s.name)} : ${s.ys[i]==null?'—':esc(c.fmt(s.ys[i]))}</div>`).join('');
+});
+function reqCharts(r,anim){
+ const same=requests.filter(q=>r.ag?q.ag===r.ag:!q.ag&&q.sid===r.sid),i=same.indexOf(r),seq=same.slice(Math.max(0,i-29),i+11),hi=seq.indexOf(r),xs=seq.map(q=>axisDate(q.at));
+ const head=`<div class="row-chart-head">${esc(r.ask)} <span>· ${esc(shortModel(r.model))} · entrée ${fmtTok(r.in+r.cw)} · sortie ${fmtTok(r.out)} · cache relu ${fmtTok(r.cr)}${r.usd!=null?' · ≈ '+fmtUsd(r.usd):''} · le point blanc = cette requête</span></div>`;
+ return head+`<div class="lc-grid">${lineChart('req-tok','Tokens par requête',xs,[{name:'Tokens',color:C1,ys:seq.map(reqTok)}],fmtTok,{hi,anim})}${lineChart('req-ms','Temps de réponse',xs,[{name:'Durée',color:C1,ys:seq.map(q=>q.ms)}],fmtDur,{hi,anim,time:true})}${lineChart('req-ctx',r.ag?'Contexte de l’agent':'Contexte de la discussion',xs,[{name:'Mémoire',color:C1,ys:seq.map(q=>q.ctx??null)}],fmtPct,{hi,anim,max:100})}</div>`;
+}
+function sessionCharts(d,anim){
+ const seq=d.reqs.slice(-40),xs=seq.map(q=>axisDate(q.at)),info=d.info,cats=info?.categories||[],files=info?.memoire||[],max=Math.max(1,...cats.map(c=>c.tokens));
+ const ags=requests.filter(q=>q.ag&&q.sid===d.sid).slice(-8).reverse();
+ const head=`<div class="row-chart-head">${esc(d.title)} <span>· ${info?fmtTok(info.tokens)+' / '+fmtTok(info.window)+' tokens':''}${info?.usd!=null?' · session ≈ '+fmtUsd(info.usd)+' (équivalent API)':''}</span></div>`;
+ const charts=`<div class="lc-grid">${lineChart('s-ctx','Contexte de la discussion',xs,[{name:'Contexte',color:C1,ys:seq.map(q=>q.ctx??null)}],fmtPct,{anim,max:100})}${lineChart('s-tok','Tokens par requête',xs,[{name:'Tokens',color:C1,ys:seq.map(reqTok)}],fmtTok,{anim})}</div>`;
+ const detail=`<div class="mem-cols"><div><h3>Ce qui occupe la mémoire</h3>${cats.length?cats.map(c=>`<div class="dash-bar-row"><div class="dash-bar-label">${esc(c.name)}</div><div class="dash-bar-track"><div class="dash-bar-fill" style="--bar-color:#8e9aab;width:${c.tokens/max*100}%"></div></div><div class="dash-bar-value">${fmtTok(c.tokens)}</div></div>`).join(''):'<div class="dash-kpi-foot">Détail disponible pour les discussions ouvertes depuis l’installation.</div>'}</div>`+
+  `<div><h3>Agents de cette discussion</h3>${ags.length?ags.map(a=>`<div class="mem-file"><span><span class="ag-tag">${esc(a.ag)}</span>${esc(a.ask)}</span><span style="color:${a.ctx!=null?ctxColor(a.ctx):'#888'}">${a.ctx!=null?Math.round(a.ctx)+' %':'—'}</span></div>`).join(''):'<div class="dash-kpi-foot">Aucun agent lancé dans cette discussion.</div>'}`+
+  `<h3 style="margin-top:16px">Fichiers mémoire chargés</h3>${files.length?files.map(f=>`<div class="mem-file"><span>${esc(f.fichier)}</span><span>${fmtTok(f.tokens)}</span></div>`).join(''):'<div class="dash-kpi-foot">Aucun.</div>'}</div></div>`;
+ return head+charts+detail;
+}
+function dayCharts(key,anim){
+ const seq=requests.filter(q=>counted(q)&&new Date(q.at).toDateString()===key),xs=seq.map(q=>new Date(q.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}));
+ if(!seq.length)return '<div class="dash-kpi-foot">Aucune requête ce jour-là.</div>';
+ return `<div class="lc-grid">${lineChart('day-tok','Tokens par requête dans la journée',xs,[{name:'Tokens',color:C1,ys:seq.map(reqTok)}],fmtTok,{anim})}${lineChart('day-ms','Temps de réponse dans la journée',xs,[{name:'Durée',color:C1,ys:seq.map(q=>q.ms)}],fmtDur,{anim,time:true})}</div>`;
+}
+function memberCharts(agent,id,anim){
+ const all=missions(),seq=all.filter(m=>m.agent===agent&&m.start&&m.stop).sort((a,b)=>a.start-b.start).slice(-30);
+ if(!seq.length)return '<div class="dash-kpi-foot">Pas encore de mission terminée pour '+esc(memberName(agent))+'.</div>';
+ const hi=seq.findIndex(m=>m.id===id),xs=seq.map(m=>axisDate(m.start));
+ return `<div class="row-chart-head">${esc(memberName(agent))} <span>· ${seq.length} mission${seq.length>1?'s':''} terminée${seq.length>1?'s':''}${hi>=0?' · le point blanc = cette mission':''}</span></div><div class="lc-grid">${lineChart('m-dur','Durée : réelle et estimée',xs,[{name:'Réelle',color:C1,ys:seq.map(m=>m.stop-m.start)},{name:'Estimée',color:C2,ys:seq.map(m=>estimate(all,m))}],fmtDur,{hi,anim,time:true})}${lineChart('m-tok','Tokens par mission',xs,[{name:'Tokens',color:C1,ys:seq.map(m=>missionTok(m).tok||null)}],fmtTok,{hi,anim})}</div>`;
+}
+function limitCharts(anim){
+ const h=(limits?.hist||[]).slice(-200);
+ if(h.length<2)return '<div class="dash-kpi-foot">La courbe se dessine au fil des mesures : il faut au moins deux réponses de Claude.</div>';
+ return `<div class="lc-grid one">${lineChart('lim','Ta limite au fil du temps',h.map(p=>axisDate(p.at)),[{name:'Limite 5 h',color:C1,ys:h.map(p=>p.five_hour??null)},{name:'Hebdomadaire',color:C2,ys:h.map(p=>p.seven_day??null)}],fmtPct,{anim,max:100,wide:true})}</div>`;
+}
+document.addEventListener('keydown',e=>{if(e.target.matches?.('input'))return; // la case à cocher garde sa touche Espace
+ const o=e.target.closest?.('[data-open]');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleRow(o.dataset.open,o.dataset.key)}});
+function loadScript(src,setup,done){const s=document.createElement('script');setup();s.src=src+'?'+Date.now();s.onload=()=>{done(true);s.remove()};s.onerror=()=>{done(false);s.remove()};document.body.append(s)}
+// ── Export texte : les parties choisies, avec les discussions cochées seulement ──────────────
+function exportText(parts,now=new Date()){
+ const L=[],dt=d=>new Date(d).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+ const reqs=requests.filter(counted),disc=discussions().filter(d=>!isOff(d)),miss=missions(),all=discussions().length;
+ L.push('TABLEAU DE BORD — ÉQUIPE ENTREPRISE','Par Alexandre Tazerre','Exporté le '+dt(now)+' · discussions : '+(disc.length===all?'toutes ('+all+')':disc.length+' / '+all),'='.repeat(60));
+ const section=t=>L.push('',t,'-'.repeat(t.length));
+ if(parts.includes('resume')){const day=reqs.filter(r=>new Date(r.at).toDateString()===now.toDateString()),mine=day.filter(r=>!r.ag);
+  section('Résumé du jour');
+  L.push(`Requêtes : ${mine.length} (+ ${day.length-mine.length} d’agents)`,`Tokens : ${fmtTok(day.reduce((a,r)=>a+reqTok(r),0))} (+ ${fmtTok(day.reduce((a,r)=>a+r.cr,0))} relus depuis le cache)`,
+   `Temps total : ${fmtDur(day.reduce((a,r)=>a+r.ms,0))} · moyen : ${day.length?fmtDur(day.reduce((a,r)=>a+r.ms,0)/day.length):'—'}`,`Coût équivalent API : ${fmtUsd(day.reduce((a,r)=>a+(r.usd||0),0))} (estimation, inclus dans le forfait)`)}
+ if(parts.includes('limite')){section('Ta limite');const ls=limits?.limits||[];
+  if(!ls.length)L.push('Pas encore de mesure.');else{ls.forEach(l=>L.push(`${LIM_NAMES[l.kind]||l.kind} : ${Math.round(l.percentUsed)} %${l.resetsAt?' · '+limReset(l,now.getTime()):''}`));L.push('Mesuré le '+dt(limits.at))}}
+ if(parts.includes('contexte')){section('Contexte par discussion');
+  if(!disc.length)L.push('Aucune discussion.');disc.forEach(d=>L.push(`${Math.round(d.p)} % · ${d.title} · ${d.last.proj||''} · ${d.reqs.length} requête${d.reqs.length>1?'s':''}${d.agents?' · '+d.agents+' d’agents':''} · ${dt(d.at)}`))}
+ if(parts.includes('requetes')){section(`Requêtes (${reqs.length})`);
+  if(!reqs.length)L.push('Aucune requête.');reqs.slice().reverse().forEach(r=>L.push(`${dt(r.at)} · ${r.ag?'[agent '+r.ag+'] ':''}${r.ask} · ${fmtDur(r.ms)} · ${fmtTok(reqTok(r))} tokens${r.ctx!=null?' · contexte '+Math.round(r.ctx)+' %':''}${r.usd!=null?' · ≈ '+fmtUsd(r.usd):''}${r.ab?' · interrompue':''}`))}
+ if(parts.includes('missions')){section(`Missions de l’équipe (${miss.length})`);
+  if(!miss.length)L.push('Aucune mission.');miss.forEach(m=>{const e=estimate(miss,m);L.push(`${dt(m.start||m.stop)} · ${memberName(m.agent)} · ${m.stop?fmtDur(m.stop-(m.start||m.stop)):(Date.now()-m.start<STALE?'en cours':'interrompue')}${e?' · estimé ~'+fmtMin(e):''}${missionTok(m).tok?' · '+fmtTok(missionTok(m).tok)+' tokens':''}${m.ctx?' · contexte '+Math.round(m.ctx/m.win*100)+' %'+(m.ctx>m.win?' (trop long, à découper)':''):''}${m.msg?' · '+m.msg:''}`)})}
+ if(parts.includes('membres')){section('Tokens par membre');const tot={};miss.forEach(m=>{const t=tot[m.agent]||(tot[m.agent]={n:0,tok:0});t.n++;t.tok+=missionTok(m).tok});
+  const rows=Object.entries(tot).sort((a,b)=>b[1].tok-a[1].tok);if(!rows.length)L.push('Aucune mission.');rows.forEach(([a,t])=>L.push(`${memberName(a)} : ${fmtTok(t.tok)} tokens · ${t.n} mission${t.n>1?'s':''}`))}
+ L.push('','— Données mesurées par Claude Code, sans aucun token. Par Alexandre Tazerre.');
+ return L.join('\r\n');
+}
+function downloadExport(parts){
+ const now=new Date(),p=n=>String(n).padStart(2,'0'),name=`tableau-de-bord-${now.getFullYear()}-${p(now.getMonth()+1)}-${p(now.getDate())}-${p(now.getHours())}h${p(now.getMinutes())}.txt`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+exportText(parts,now)],{type:'text/plain;charset=utf-8'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ toast('Export téléchargé : '+name);
+}
+// Rechargement toutes les 5 s : on ne redessine que ce qui a changé (moins de clignotements, panneaux ouverts gardés),
+// sauf les minuteurs (missions en cours, âge des limites) qui avancent avec l'heure.
+const sigs={};const changed=(k,v)=>{if(sigs[k]===v)return false;sigs[k]=v;return true};
+const lastAt=a=>a.length?a[a.length-1].at:'';
+function loadData(){
+ const next=[];loadScript('donnees/activite.js',()=>{window.J=r=>next.push(r)},()=>{if(!changed('j',next.length+lastAt(next))){if(missions().some(m=>m.start&&!m.stop&&Date.now()-m.start<STALE))renderActivity();return}journal=next;renderActivity();renderDashboard(dashTabNow());runExt()});
+ let lim=null;loadScript('donnees/limites.js',()=>{window.LIMITES=v=>{lim=v}},()=>{limits=lim;renderLimits();fraicheur()});
+ const reqs=[];loadScript('donnees/requetes.js',()=>{window.R=r=>reqs.push(r)},()=>{if(!changed('r',reqs.length+lastAt(reqs)))return;requests=reqs;fraicheur();renderSyncAlert();renderRequests();renderSessions();renderPicker();renderActivity();renderDashboard(dashTabNow());runExt()});
+ let meta=[],metaAt=null;loadScript('donnees/discussions.js',()=>{window.DISCUSSIONS=(v,at)=>{meta=v;metaAt=at||null}},()=>{if(!changed('d',JSON.stringify(meta)+metaAt)){renderSyncAlert();return}discMeta=new Map(meta.map(d=>[d.sid,d]));syncAt=metaAt;rerenderAll();renderDashboard(dashTabNow());renderSyncAlert()});
+ let md=null;loadScript('donnees/mode.js',()=>{window.MODE=v=>{md=v}},()=>{if(!changed('m',JSON.stringify(md)))return;sysMode=md;renderSysteme()}); // dernier mode annoncé (onglet Système)
+ let seed=[];loadScript('donnees/masquees.js',()=>{window.MASQUEES=v=>{seed=v}},()=>{if(seed.join()!==hiddenSeed.join()){hiddenSeed=seed;rerenderAll();renderDashboard(dashTabNow())}});
+ let sess=[];loadScript('donnees/sessions.js',()=>{window.SESSIONS=v=>{sess=v}},()=>{if(!changed('s',JSON.stringify(sess).length+lastAt(sess)))return;sessions=sess;renderSessions();renderPicker()});
+}
+// Âge de la donnée la plus récente (pas seulement l'heure de relecture) : c'est elle qui dit si le tableau est à jour.
+function fraicheur(){
+ const now=Date.now(),newest=Math.max(0,...[lastAt(requests),limits&&limits.at,lastAt(journal)].map(a=>Date.parse(a)||0)),age=now-newest;
+ const el=$('#lastLoad');el.textContent=newest?`Dernière donnée il y a ${age<60e3?Math.max(1,Math.round(age/1000))+' s':fmtMin(age)}`:'Relu à '+new Date(now).toLocaleTimeString('fr-FR');
+ el.title='Relu à '+new Date(now).toLocaleTimeString('fr-FR')+' · le tableau relit ses fichiers toutes les 5 s (en pause quand l’onglet est caché) ; les données sont écrites par l’app à chaque réponse de Claude.';
+}
+
+document.addEventListener('click',e=>{
+ const f=e.target.closest('[data-fav]');if(f){const id=f.dataset.fav;state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];persist();render();return}
+ const c=e.target.closest('[data-copy]');if(c){copyText(c.dataset.copy);return}
+ const d=e.target.closest('[data-detail]');if(d){const panel=document.querySelector(`.page:not([hidden]) [data-detail-panel="${CSS.escape(d.dataset.detail)}"]`);if(panel){panel.hidden=!panel.hidden;d.textContent=panel.hidden?'⌄':'⌃'}return}
+ const nav=e.target.closest('button[data-page]');if(nav){state.query='';$('#search').value='';showPage(nav.dataset.page);return}
+ const dashTab=e.target.closest('[data-dash-tab]');if(dashTab){renderDashboard(dashTab.dataset.dashTab);return}
+ const actT=e.target.closest('[data-act-tab]');if(actT){actTab=actT.dataset.actTab;renderActivity();return}
+ const dc=e.target.closest('[data-disc]');if(dc){const n=new Set(excluded);for(const s of dc.dataset.disc.split(','))dc.checked?n.delete(s):n.add(s);setExcluded(n);return}
+ if(e.target.closest('[data-disc-all]')){setExcluded(new Set());return}
+ if(e.target.closest('[data-disc-none]')){setExcluded(new Set(discussions().flatMap(d=>d.sids)));return}
+ if(e.target.closest('.disc-item'))return; // clic sur le texte d'une case : le navigateur coche, on attend son « click » sur la case
+ if(!e.target.closest('#discPicker'))$('#discPicker').open=false;
+ if(e.target.closest('#exportBtn')){$('#exportDlg').showModal();return}
+ if(e.target.id==='exportCancel'){$('#exportDlg').close();return}
+ {const m=e.target.closest('[data-mask]');if(m){e.preventDefault();setMasked(m.dataset.mask.split(','),true);toast('Discussion masquée');return}
+  const u=e.target.closest('[data-unmask]');if(u){setMasked(u.dataset.unmask.split(','),false);toast('Discussion réaffichée');return}
+  if(e.target.closest('[data-show-hidden]')){showHidden=!showHidden;renderPicker();return}}
+ if(e.target.closest('#refreshBtn')){$('#refreshBtn').classList.add('spinning');sessionStorage.setItem('skillbase_relance','1');setTimeout(()=>location.reload(),250);return}
+ const reqT=e.target.closest('[data-req-tab]');if(reqT){reqTab=reqT.dataset.reqTab;renderRequests();return}
+ if(e.target.closest('.row-chart'))return; // cliquer dans un graphique ne le referme pas
+ const op=e.target.closest('[data-open]');if(op){toggleRow(op.dataset.open,op.dataset.key);return}
+ if(e.target.id==='clearSearch'){$('#search').value='';state.query='';showPage(beforeSearch)}
+});
+let beforeSearch='dashboard';
+$('#search').addEventListener('input',e=>{state.query=e.target.value;if(state.query.trim()){if(state.page!=='recherche')beforeSearch=state.page;showPage('recherche')}else showPage(beforeSearch)});
+$('#exportForm').addEventListener('submit',e=>{const parts=new FormData(e.target).getAll('part');if(!parts.length){e.preventDefault();toast('Coche au moins une partie à exporter');return}downloadExport(parts)});
+window.addEventListener('hashchange',()=>showPage(location.hash.slice(1)));
+document.addEventListener('change',e=>{if(e.target.id==='discFocus')setFocus(e.target.value)});
+document.addEventListener('click',e=>{const f=e.target.closest('[data-focus]');if(f){e.preventDefault();setFocus(f.dataset.focus)}});
+</script>
+<script src="modules/guide-texte.js"></script>
+<script src="modules/estimation.js"></script>
+<script src="modules/analyse.js"></script>
+<script src="modules/conseils.js"></script>
+<script src="modules/organisation.js"></script>
+<script src="modules/perso.js"></script>
+<script src="modules/generateur.js"></script>
+<script src="modules/qg-bureau.js"></script>
+<script src="modules/campus.js"></script>
+<script src="modules/systeme.js"></script>
+<script src="modules/martinni.js"></script>
+<script src="modules/juice.js"></script>
+<script>
+applyPrefs();
+showPage(location.hash.slice(1));
+loadData();setInterval(()=>{if(!document.hidden)loadData()},5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadData()}); // retour sur l'onglet : relecture immédiate
+if(sessionStorage.getItem('skillbase_relance')){sessionStorage.removeItem('skillbase_relance');setTimeout(()=>toast('Tableau de bord redémarré : toutes les données relues'),400)}
+</script>
+</body></html>

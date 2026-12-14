@@ -1,0 +1,542 @@
+{
+  "version": "3.0.1",
+  "auteur": "Alexandre Tazerre",
+  "note": "Source unique de l'organisation. « cree » est fixé à la création ; la date de dernière mise à jour (« maj ») est recalculée par installer.js à partir des fichiers, à chaque installation.",
+  "cree": "2026-11-17",
+  "dossiers": [
+    {
+      "id": "equipe",
+      "nom": "Équipe (agents + skills)",
+      "chemin": "equipe",
+      "cree": "2026-11-17"
+    },
+    {
+      "id": "tableau",
+      "nom": "Tableau de bord",
+      "chemin": "tableau-de-bord/index.html",
+      "cree": "2026-11-18"
+    },
+    {
+      "id": "panneau",
+      "nom": "Panneau de l'app (/equipe)",
+      "chemin": "panneau-app",
+      "cree": "2026-11-18"
+    },
+    {
+      "id": "journal",
+      "nom": "Base de données : journal des missions",
+      "chemin": "tableau-de-bord/hook/journal-hook.js",
+      "cree": "2026-11-18"
+    },
+    {
+      "id": "registre",
+      "nom": "Registre de l'organisation",
+      "chemin": "equipe/registre.json",
+      "cree": "2026-11-24"
+    },
+    {
+      "id": "systeme",
+      "nom": "Onglet Système de fonctionnement (modes hiérarchique / centralisé)",
+      "chemin": "tableau-de-bord/modules/systeme.js",
+      "cree": "2026-12-01"
+    },
+    {
+      "id": "mode",
+      "nom": "Base de données : dernier mode de fonctionnement annoncé",
+      "chemin": "tableau-de-bord/hook/journal-hook.js",
+      "cree": "2026-12-01"
+    }
+  ],
+  "secteurs": [
+    {
+      "id": "direction",
+      "nom": "Direction générale",
+      "icone": "building",
+      "salle": "dg",
+      "responsable": "patron",
+      "description": "Pilotage, conception des équipes, garde-fous et choix des outils externes."
+    },
+    {
+      "id": "finance",
+      "nom": "Finance & Administration",
+      "icone": "coins",
+      "salle": "finance",
+      "responsable": "comptable",
+      "description": "Budget de tokens, coûts, services et comptes externes."
+    },
+    {
+      "id": "studio",
+      "nom": "Studio",
+      "icone": "palette",
+      "salle": "studio",
+      "responsable": "designeur",
+      "description": "Interfaces, direction artistique, refontes, plausibilité humaine, pages vitrines."
+    },
+    {
+      "id": "dev",
+      "nom": "Développement & Jeu",
+      "icone": "code",
+      "salle": "produits",
+      "responsable": "codeur",
+      "description": "Code, moteurs de jeu (Godot d'abord), game jam, reconstruction, juice, caméras."
+    },
+    {
+      "id": "qualite",
+      "nom": "Tests & Qualité",
+      "icone": "bug",
+      "salle": "growth",
+      "responsable": "coop-codeur",
+      "description": "Bugs, régressions, bêta-tests complets."
+    },
+    {
+      "id": "secu",
+      "nom": "Sécurité",
+      "icone": "shield",
+      "salle": "direction",
+      "responsable": "secucyber",
+      "description": "Audit défensif, durcissement, corrections prouvées."
+    },
+    {
+      "id": "redaction",
+      "nom": "Recherche & Rédaction",
+      "icone": "book",
+      "salle": "veille",
+      "responsable": "technicien",
+      "description": "Documents, recherche web, archives de consignes, comptes rendus, échanges brefs."
+    },
+    {
+      "id": "renfort",
+      "nom": "Renforts",
+      "icone": "users",
+      "salle": "academie",
+      "responsable": "patron",
+      "description": "Stagiaires prêtés aux autres secteurs pour les petites tâches."
+    },
+    {
+      "id": "tableau",
+      "nom": "Tableau de bord",
+      "icone": "chart",
+      "salle": "reunion",
+      "responsable": null,
+      "special": true,
+      "description": "Commandes zéro token du tableau de bord et du panneau de l'app."
+    },
+    {
+      "id": "beta",
+      "nom": "Secteur Bêta (isolé)",
+      "icone": "alert",
+      "salle": "communaute",
+      "responsable": null,
+      "beta": true,
+      "description": "Skills puissants, coûteux ou expérimentaux : activation MANUELLE par l'utilisateur uniquement, jamais par le patron, un agent ou une sélection automatique."
+    },
+    {
+      "id": "a-classer",
+      "nom": "À classer",
+      "icone": "box",
+      "salle": "academie",
+      "responsable": null,
+      "description": "Skill inconnu du registre : rangé ici en attendant un secteur."
+    }
+  ],
+  "membres": [
+    {
+      "id": "patron",
+      "commande": "/patron",
+      "nom": "Manager Martinni",
+      "type": "agent",
+      "secteur": "direction",
+      "cree": "2026-11-17",
+      "cout": "élevé",
+      "personnalite": "Majordome d'exception : calme, distingué, bref.",
+      "description": "Chef de cabinet : analyse, conçoit l'équipe, coordonne, arbitre ; compte rendu terminé par FINI."
+    },
+    {
+      "id": "masterskills",
+      "commande": "/masterskills",
+      "nom": "Formation 1",
+      "type": "skill",
+      "secteur": "direction",
+      "cree": "2026-11-22",
+      "cout": "moyen",
+      "personnalite": "Stratège méthodique, sélectionne plutôt qu'empiler.",
+      "description": "Choisit, inspecte et conseille les skills, plugins et agents externes (Ponytail, Claude Code Game Studios…).",
+      "ancienNom": "MasterMind"
+    },
+    {
+      "id": "ange",
+      "commande": "/ange",
+      "nom": "Formation 2",
+      "type": "skill",
+      "secteur": "direction",
+      "cree": "2026-11-22",
+      "cout": "faible",
+      "personnalite": "Garde-fou bienveillant et pragmatique.",
+      "description": "Sépare faits et suppositions, demande la bonne précision, bloque les actions risquées.",
+      "ancienNom": "Ange"
+    },
+    {
+      "id": "entreprise",
+      "commande": "/entreprise",
+      "nom": "Formation 21",
+      "type": "skill",
+      "secteur": "direction",
+      "cree": "2026-12-10",
+      "cout": "faible",
+      "personnalite": "Accueil clair et bref.",
+      "description": "Porte d’entrée : qui fait quoi, quelle commande taper, quand passer par /patron."
+    },
+    {
+      "id": "comptable",
+      "commande": "/comptable",
+      "nom": "Illir-RMMMG",
+      "type": "agent",
+      "secteur": "finance",
+      "cree": "2026-11-17",
+      "cout": "faible",
+      "personnalite": "Prudent et chiffré.",
+      "description": "Estime le coût d'une tâche et fait choisir le budget de tokens."
+    },
+    {
+      "id": "taxetokens",
+      "commande": "/taxetokens",
+      "nom": "Formation 3",
+      "type": "skill",
+      "secteur": "finance",
+      "cree": "2026-11-21",
+      "cout": "faible",
+      "personnalite": "Rigoureux, analytique, économe et indépendant.",
+      "description": "Conseiller tokens : estime, analyse exports et tableaux de bord, repère les postes coûteux, conseille patron et comptable.",
+      "ancienNom": "Taxe-Conseil"
+    },
+    {
+      "id": "rh",
+      "commande": "/rh",
+      "nom": "Formation 4",
+      "type": "skill",
+      "secteur": "finance",
+      "cree": "2026-11-21",
+      "cout": "moyen",
+      "personnalite": "Gestionnaire de fournisseurs méfiant et ordonné.",
+      "description": "Services externes, API, clés, quotas, coûts, webhooks, MCP : inventaire, comparaison, intégration sûre.",
+      "ancienNom": "Dhépendance"
+    },
+    {
+      "id": "cowboy",
+      "commande": "/cowboy",
+      "nom": "Formation 5",
+      "type": "skill",
+      "secteur": "finance",
+      "cree": "2026-12-04",
+      "cout": "faible",
+      "personnalite": "Shérif laconique et méthodique.",
+      "description": "Traque et ferme les tâches fantômes (tests, serveurs, boucles, agents) qui tournent sans but ; termine par FINI.",
+      "ancienNom": "THEcowboy"
+    },
+    {
+      "id": "designeur",
+      "commande": "/designeur",
+      "nom": "PablooPicassoo",
+      "type": "agent",
+      "secteur": "studio",
+      "cree": "2026-11-17",
+      "cout": "élevé",
+      "personnalite": "Artiste ambitieux.",
+      "description": "Interfaces et visuels impressionnants."
+    },
+    {
+      "id": "coop-designeur",
+      "commande": "/coop-designeur",
+      "nom": "Sous-fifre",
+      "type": "agent",
+      "secteur": "studio",
+      "cree": "2026-11-17",
+      "cout": "moyen",
+      "personnalite": "Œil de lynx tatillon.",
+      "description": "Défauts visuels : couleurs, placement, proportions, lisibilité."
+    },
+    {
+      "id": "rage",
+      "commande": "/rage",
+      "nom": "Formation 6",
+      "type": "skill",
+      "secteur": "studio",
+      "cree": "2026-11-21",
+      "cout": "élevé",
+      "personnalite": "Directeur exaspéré par le travail bâclé, jamais envers l'humain.",
+      "description": "Refonte majeure d'une fonctionnalité, d'une interface ou d'un projet : audit, plan, exécution, vérification.",
+      "ancienNom": "El-directorito"
+    },
+    {
+      "id": "humain",
+      "commande": "/humain",
+      "nom": "Formation 7",
+      "type": "skill",
+      "secteur": "studio",
+      "cree": "2026-11-22",
+      "cout": "moyen",
+      "personnalite": "Anatomiste exigeant.",
+      "description": "Plausibilité humaine : corps, mains, poses, animations, ergonomie des menus.",
+      "ancienNom": "Robot-Man"
+    },
+    {
+      "id": "marketweb",
+      "commande": "/marketweb",
+      "nom": "Formation 8",
+      "type": "skill",
+      "secteur": "studio",
+      "cree": "2026-11-22",
+      "cout": "moyen",
+      "personnalite": "Vendeur enthousiaste mais honnête.",
+      "description": "Page vitrine HTML responsive d'un jeu ou projet, avec ses vraies images et liens.",
+      "ancienNom": "Market"
+    },
+    {
+      "id": "codeur",
+      "commande": "/codeur",
+      "nom": "ParlonsCyber",
+      "type": "agent",
+      "secteur": "dev",
+      "cree": "2026-11-17",
+      "cout": "élevé",
+      "personnalite": "Artisan du code sobre.",
+      "description": "Code propre, rapide et sûr."
+    },
+    {
+      "id": "lhancien",
+      "commande": "/lhancien",
+      "nom": "Formation 9",
+      "type": "skill",
+      "secteur": "dev",
+      "cree": "2026-11-24",
+      "cout": "moyen",
+      "personnalite": "Vieux sage du jeu vidéo, superviseur senior.",
+      "description": "Développement de jeux (Godot d'abord) : méthode, supervision, économie de tokens.",
+      "ancienNom": "Lhancien"
+    },
+    {
+      "id": "gamejam",
+      "commande": "/gamejam",
+      "nom": "Formation 10",
+      "type": "skill",
+      "secteur": "dev",
+      "cree": "2026-11-22",
+      "cout": "moyen",
+      "personnalite": "Énergique, obsédé par le jouable.",
+      "description": "Mode Game Jam : jeu jouable vite, périmètre maîtrisé, build livrable.",
+      "ancienNom": "Jam"
+    },
+    {
+      "id": "copier-coller",
+      "commande": "/copier-coller",
+      "nom": "Formation 11",
+      "type": "skill",
+      "secteur": "dev",
+      "cree": "2026-11-21",
+      "cout": "élevé",
+      "personnalite": "Perfectionniste, créatif et méthodique.",
+      "description": "Reconstruit un jeu jouable à partir de captures, avec comparaison visuelle et discipline de tokens.",
+      "ancienNom": "Copier-Coller"
+    },
+    {
+      "id": "sprite",
+      "commande": "/sprite",
+      "nom": "Formation 12",
+      "type": "skill",
+      "secteur": "dev",
+      "cree": "2026-11-22",
+      "cout": "moyen",
+      "personnalite": "Accro au punch, dosage précis.",
+      "description": "Game feel et juice : squash, shake, hit pause, particules, rumble…",
+      "ancienNom": "Sprite"
+    },
+    {
+      "id": "cam",
+      "commande": "/cam",
+      "nom": "Formation 13",
+      "type": "skill",
+      "secteur": "dev",
+      "cree": "2026-11-22",
+      "cout": "moyen",
+      "personnalite": "Cadreur calme.",
+      "description": "Caméras dynamiques : suivi, limites, zoom, transitions, points de vue.",
+      "ancienNom": "Oeil"
+    },
+    {
+      "id": "coop-codeur",
+      "commande": "/coop-codeur",
+      "nom": "SMIC-boy",
+      "type": "agent",
+      "secteur": "qualite",
+      "cree": "2026-11-17",
+      "cout": "moyen",
+      "personnalite": "Chasseur de bugs obstiné.",
+      "description": "Bugs imprévus, logique, interface conforme au design."
+    },
+    {
+      "id": "betatest",
+      "commande": "/betatest",
+      "nom": "Formation 14",
+      "type": "skill",
+      "secteur": "qualite",
+      "cree": "2026-11-21",
+      "cout": "élevé",
+      "personnalite": "Bêta-testeur humain curieux et systématique.",
+      "description": "Teste toute l'application comme un vrai utilisateur : écrans, boutons, parcours, régressions.",
+      "ancienNom": "Conquest"
+    },
+    {
+      "id": "secucyber",
+      "commande": "/secucyber",
+      "nom": "Batman",
+      "type": "agent",
+      "secteur": "secu",
+      "cree": "2026-11-17",
+      "cout": "élevé",
+      "personnalite": "Justicier méthodique, strictement défensif.",
+      "description": "Audit, threat modeling, tests contrôlés dans le périmètre autorisé, corrections prouvées."
+    },
+    {
+      "id": "technicien",
+      "commande": "/technicien",
+      "nom": "Lucie DELESCAILLE",
+      "type": "agent",
+      "secteur": "redaction",
+      "cree": "2026-11-17",
+      "cout": "moyen",
+      "personnalite": "Technicienne de bureau senior, soigneuse.",
+      "description": "Rédaction, mise en forme, numérisation, copie fidèle Word/Excel/PDF/TXT/Markdown/Access."
+    },
+    {
+      "id": "chercheurweb",
+      "commande": "/chercheurweb",
+      "nom": "Web smicard",
+      "type": "agent",
+      "secteur": "redaction",
+      "cree": "2026-11-17",
+      "cout": "moyen",
+      "personnalite": "Enquêtrice qui contredit preuves à l'appui.",
+      "description": "Recherche web, sources recoupées et citées."
+    },
+    {
+      "id": "oldguard",
+      "commande": "/oldguard",
+      "nom": "VeilleGarde",
+      "type": "agent",
+      "secteur": "redaction",
+      "cree": "2026-11-17",
+      "cout": "moyen",
+      "personnalite": "Bibliothécaire fidèle à la parole d'origine.",
+      "description": "Met les consignes au clair et les archive en Markdown."
+    },
+    {
+      "id": "compterendu",
+      "commande": "/compterendu",
+      "nom": "Formation 15",
+      "type": "skill",
+      "secteur": "redaction",
+      "cree": "2026-11-21",
+      "cout": "faible",
+      "personnalite": "Archiviste minimaliste, allergique au blabla.",
+      "description": "Compte rendu de reprise de la discussion, enregistré dans un vrai fichier .txt.",
+      "ancienNom": "Chomeur-pro"
+    },
+    {
+      "id": "aberge",
+      "commande": "/aberge",
+      "nom": "Formation 16",
+      "type": "skill",
+      "secteur": "redaction",
+      "cree": "2026-11-21",
+      "cout": "faible",
+      "personnalite": "Direct, économe, pragmatique.",
+      "description": "Réponses hors projet réduites à l'essentiel, sans perdre l'important.",
+      "ancienNom": "Chef-Aberge"
+    },
+    {
+      "id": "stagiaire",
+      "commande": "/stagiaire",
+      "nom": "slave",
+      "type": "agent",
+      "secteur": "renfort",
+      "cree": "2026-11-17",
+      "cout": "faible",
+      "personnalite": "Stagiaire docile, ne contredit jamais.",
+      "description": "Petites tâches simples, toujours sur le modèle le plus léger."
+    },
+    {
+      "id": "dashboard",
+      "commande": "/dashboard",
+      "nom": "Tableau de bord",
+      "type": "commande",
+      "secteur": "tableau",
+      "cree": "2026-11-18",
+      "cout": "aucun",
+      "personnalite": "",
+      "description": "Ouvre le tableau de bord dans le navigateur. Zéro token."
+    },
+    {
+      "id": "equipe",
+      "commande": "/equipe",
+      "nom": "Panneau de l'app",
+      "type": "commande",
+      "secteur": "tableau",
+      "cree": "2026-11-18",
+      "cout": "aucun",
+      "personnalite": "",
+      "description": "Ouvre le panneau de l'équipe à côté de la conversation. Zéro token."
+    },
+    {
+      "id": "general",
+      "commande": "/general",
+      "nom": "Formation 17",
+      "type": "skill",
+      "secteur": "beta",
+      "cree": "2026-11-24",
+      "cout": "élevé",
+      "personnalite": "Officier supérieur infatigable, autorité finale sur la maintenance.",
+      "risques": "Peut modifier tous les skills, agents, le registre et le tableau de bord, en local et dans ~/.claude.",
+      "description": "Contrôle, corrige et améliore tous les skills et le tableau de bord de l'entreprise.",
+      "ancienNom": "Général-écureuil"
+    },
+    {
+      "id": "roi",
+      "commande": "/roi",
+      "nom": "Formation 18",
+      "type": "skill",
+      "secteur": "beta",
+      "cree": "2026-11-24",
+      "cout": "élevé",
+      "personnalite": "Souverain qui écoute toujours son comptable.",
+      "risques": "Mobilise et commande toute l'équipe, patron compris : coût en tokens potentiellement très élevé.",
+      "description": "Gouvernance de toute l'équipe selon quatre modes : autoritaire, paternaliste, consultatif, participatif.",
+      "ancienNom": "Roi"
+    },
+    {
+      "id": "seemp4",
+      "commande": "/seemp4",
+      "nom": "Formation 19",
+      "type": "skill",
+      "secteur": "beta",
+      "cree": "2026-11-21",
+      "cout": "élevé",
+      "personnalite": "Observateur méthodique, précis et calme.",
+      "risques": "Analyser une vidéo consomme beaucoup de tokens (images extraites).",
+      "description": "Analyse de vidéos MP4 ou de liens vidéo, après avoir demandé la durée et l'extrait.",
+      "ancienNom": "Il-Ahlavision"
+    },
+    {
+      "id": "burnapp",
+      "commande": "/burnapp",
+      "nom": "Formation 20",
+      "type": "skill",
+      "secteur": "beta",
+      "cree": "2026-11-21",
+      "cout": "élevé",
+      "personnalite": "Chef de Red Team / Blue Team taquin mais rigoureux.",
+      "risques": "Équipe de 5 à 7 rôles : audit très long et très coûteux ; tests offensifs limités au périmètre autorisé.",
+      "description": "Audit de sécurité défensif approfondi en Red Team / Blue Team, avec preuves et tests de non-régression.",
+      "ancienNom": "The-Baby-Burner"
+    }
+  ]
+}
